@@ -17,7 +17,6 @@
     </div>
     <div class="btn-group graph-zoom-pad" role="group" aria-label="Zoom controls">
       <button type="button" class="btn" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
-      <button type="button" class="btn graph-pan-pad-center" id="reset-zoom" aria-label="Reset zoom" title="Reset zoom">&#8634;</button>
       <button type="button" class="btn" id="zoom-out" aria-label="Zoom out" title="Zoom out">&minus;</button>
     </div>
   </div>
@@ -293,12 +292,7 @@ document.getElementById('zoom-in').addEventListener('click', function() {
 document.getElementById('zoom-out').addEventListener('click', function() {
   zoomView(1.25);
 });
-document.getElementById('reset-zoom').addEventListener('click', function() {
-  Plotly.relayout(canvas, {
-    'xaxis.autorange': true,
-    'yaxis.autorange': true
-  });
-});
+
 
 document.getElementById('pan-left').addEventListener('click', function() {
   panAxis('xaxis', -1);
@@ -311,6 +305,7 @@ document.getElementById('pan-up').addEventListener('click', function() {
 });
 document.getElementById('pan-down').addEventListener('click', function() {
   panAxis('yaxis', -1);
+  console.log("hello")
 });
 document.getElementById('reset-pan').addEventListener('click', function() {
   Plotly.relayout(canvas, {

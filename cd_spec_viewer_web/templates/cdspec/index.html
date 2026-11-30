@@ -46,7 +46,10 @@
                                         title: 'Uploaded By',
                                         data: 'upload_user_string',
                                         render: function(data) {
-                                                return '<a href="/cdspec/uploadedby=' + data + '">' + data + '</a>'
+                                                if (!data) {
+                                                        return '';
+                                                }
+                                                return '<a href="/cdspec/uploadedby=' + encodeURIComponent(data) + '">' + data + '</a>';
                                         }
                                 },
 				{

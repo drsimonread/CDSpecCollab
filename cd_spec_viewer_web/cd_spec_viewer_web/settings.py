@@ -57,6 +57,7 @@ INSTALLED_APPS = [
 google_provider_settings = {
     "SCOPE": ["profile", "email"],
     "AUTH_PARAMS": {"access_type": "online"},
+    "EMAIL_AUTHENTICATION": True,
 }
 google_client_id = os.environ.get("GOOGLE_OAUTH_CLIENT_ID")
 google_client_secret = os.environ.get("GOOGLE_OAUTH_CLIENT_SECRET")
@@ -68,6 +69,7 @@ if google_client_id and google_client_secret:
     }
 
 SOCIALACCOUNT_PROVIDERS = {"google": google_provider_settings}
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
 
 # Various middlewares that django uses to make the program run properly
 MIDDLEWARE = [
@@ -204,21 +206,25 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 
 # EMAIL
 # ------------------------------------------------------------------------------
-# The below line sends emails to the console rather than the intended recipient,
-# use for testing purposes
-# EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-
-# Sends confirmation emails using the gmail smtp backend. 
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST = "smtp.gmail.com"
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = "" # What email sends the confirmation email (UPDATE ON RELEASE)
-EMAIL_HOST_PASSWORD = "" # Needs to be gotten from host user email (UPDATE ON RELEASE)
-# Do NOT use your email password, get an email app password from google security
-# https://itsupport.umd.edu/itsupport?id=kb_article_view&sysparm_article=KB0015112
-DEFAULT_FROM_EMAIL = "CD Spec Viewer Web <noreply@example.com>" # Email address the
-# confirmation email appears as to the user
+# Use the console backend for local testing by setting EMAIL_BACKEND in the
+# environment. SMTP is the default so verification emails are actually sent.
+EMAIL_BACKEND = os.environ.get(
+    "EMAIL_BACKEND", "django.core.mail.backends.smtp.EmailBackend"
+)
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "smtp.gmail.com")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "true").lower() in {
+    "true",
+    "1",
+    "yes",
+}
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+# For Gmail, use an App Password, not the account password.
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+DEFAULT_FROM_EMAIL = os.environ.get(
+    "DEFAULT_FROM_EMAIL",
+    EMAIL_HOST_USER or "CD Spec Viewer Web <noreply@example.com>",
+)
 EMAIL_TIMEOUT = 5 # If an email takes more that 5 seconds to send to the user, show error
 SERVER_EMAIL = DEFAULT_FROM_EMAIL # Email that django uses for sending issues to admins
 EMAIL_SUBJECT_PREFIX = "[CD Spec Viewer Web]" # django uses this as an email header prefix

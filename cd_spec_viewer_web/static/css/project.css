@@ -46,7 +46,7 @@
 
 .graph-control-overlay {
   position: absolute;
-  top: 50%;
+  top: 60%;
   right: .5rem;
   z-index: 10;
   display: flex;
@@ -146,6 +146,37 @@
 }
 
 .graph-zoom-pad .btn:focus {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px #000;
+}
+
+.graph-plot-controls {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  margin-top: .2rem;
+}
+
+.graph-plot-controls .btn {
+  padding: .2rem .35rem;
+  border-color: #ffffff;
+  background-color: #7f7f7f;
+  color: #ffffff;
+  font-size: .7rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-direction: column;
+}
+
+.graph-plot-controls .btn:hover,
+.graph-plot-controls .btn[aria-pressed="true"] {
+  border-color: #222;
+  background-color: #000000;
+  color: #fff;
+}
+
+.graph-plot-controls .btn:focus {
   outline: 2px solid #fff;
   outline-offset: 2px;
   box-shadow: 0 0 0 4px #000;

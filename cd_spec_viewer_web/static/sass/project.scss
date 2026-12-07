@@ -165,6 +165,39 @@ body {
   box-shadow: 0 0 0 4px #000;
 }
 
+.graph-plot-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .1rem;
+  margin-top: .2rem;
+}
+
+.graph-control-overlay .graph-plot-controls > button.btn {
+  display: block;
+  width: 6.5rem;
+  padding: .1rem .2rem;
+  border: 1px solid #000;
+  background-color: #000;
+  color: #fff;
+  font-size: .6rem;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.graph-control-overlay .graph-plot-controls > button.btn:hover,
+.graph-control-overlay .graph-plot-controls > button.btn[aria-pressed="true"] {
+  border-color: #222;
+  background-color: #222;
+  color: #fff;
+}
+
+.graph-control-overlay .graph-plot-controls > button.btn:focus {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px #000;
+}
+
 .wrap {
   min-height: 100vh;
   max-width: 720px;

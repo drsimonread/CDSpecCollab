@@ -4,6 +4,9 @@ the environment of the shell that starts the dev server.
 
 Obtain credentials securely; don't commit. 
 
+Alternatively, create your own account (seperate from any personal email)
+to test.
+
 In Google Cloud, register this authorized redirect URI for local development:
 
 http://127.0.0.1:8000/accounts/google/login/callback/

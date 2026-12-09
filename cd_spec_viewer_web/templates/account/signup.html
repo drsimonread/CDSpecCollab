@@ -11,10 +11,12 @@
 
 <p>{% blocktrans %}Already have an account? Then please <a href="{{ login_url }}">sign in</a>.{% endblocktrans %}</p>
 
-{% get_providers as socialaccount_providers %}
+<!-- Social login buttons -->
+{% get_providers as socialaccount_providers %} 
 {% if socialaccount_providers %}
 <div class="socialaccount_ballot">
   <ul class="socialaccount_providers">
+    <!-- Render the list of social login providers -->
     {% include "socialaccount/snippets/provider_list.html" with process="login" %}
   </ul>
 </div>
@@ -22,6 +24,7 @@
 {% include "socialaccount/snippets/login_extra.html" %}
 {% endif %}
 
+<!-- Signup form and redirect field -->
 <form class="signup" id="signup_form" method="post" action="{% url 'account_signup' %}">
   {% csrf_token %}
   {{ form|crispy }}

@@ -1,49 +1,37 @@
 
 
-| Circular Dichroism Spectrometer Software Test Plan  Version 1.3 11/18/26 F 401 Quality Assurance & Documentation Team |
+| Circular Dichroism Spectrometer Software Test Plan  Version 1.3 12/9/26 401 Quality Assurance & Documentation Team |
 | :---: |
 
 **Table of Contents**
 
-**[1\. Introduction	2])**
+**[1\. Introduction	2](#1-introduction)**   
+* [1.1 Purpose	2](#11-purpose)   
+* [1.2 Scope	2](#12-scope)   
+* [1.3 Definitions, Acronyms, and Abbreviations	2](#13-definitions-acronyms-and-abbreviations)   
+* [1.4 Document References	2](#14-document-references-14-document-references)   
+* [1.5 System Overview	3](#15-system-overview)   
 
-[1.1 Purpose	2]
+[**2\. Requirements to Be Tested	3**](#2-requirements-to-be-tested)   
 
-[1.2 Scope	2]
+[**3\. Testing Approach	3**](#3-testing-approach)   
+* [3.1 White Box Testing	3](#31-white-box-testing)   
+* [3.2 Black Box Testing	4](#32-black-box-testing)   
 
-[1.3 Definitions, Acronyms, and Abbreviations	2]
+[**4\. Test Process	4**](#4-test-process)   
+* [4.1 Unit Testing	4](#41-unit-testing)   
+* [4.2 Integration Testing	4](#42-integration-testing)   
+* [4.2 System Testing	4](#43-system-testing)   
 
-[1.4 Document References	2]
+[**5\. Reporting and Corrective Action	4**](#5-reporting-and-corrective-action)   
 
-[1.5 System Overview	3]
+[**6\. Test Environment	5**](#6-test-environment)   
+* [6.1 Unit Testing Environment	5](#61-unit-testing-environment)   
+* [6.2 System Testing Environment	5](#62-system-testing-environment)   
 
-[**2\. Requirements to Be Tested	3**]
+[**7\. Test Procedures	5**](#7-test-procedures)   
 
-[**3\. Testing Approach	3**]
-
-[3.1 White Box Testing	3]
-
-[3.2 Black Box Testing	4]
-
-[**4\. Test Process	4**]
-
-[4.1 Unit Testing	4]
-
-[4.2 Integration Testing	4]
-
-[4.2 System Testing	4]
-
-[**5\. Reporting and Corrective Action	4**]
-
-[**6\. Test Environment	5**]
-
-[6.1 Unit Testing Environment	5]
-
-[6.2 System Testing Environment	5]
-
-[**7\. Test Procedures	5**]
-
-[**8\. Miscellaneous:	6**]
+[**8\. Miscellaneous:	6**](#8-miscellaneous)
 
 **Revision History**
 
@@ -52,7 +40,7 @@
 | 10/23/2022 | 1.0 | Created STP Template | Eythan Jenkins |
 | 11/9/2022 | 1.1 | Added Legacy, Unit, and System Test Bases | Eythan Jenkins, CD Spec QA Team |
 | 02/08/2023 | 1.2 | Updated document | CD Spec QA Team |
-| 12/7/2026 | 1.3 | Edited and Updated Document | Ji-Young Hartman, QA Member |
+| 12/7/2026 | 1.3 | Edited and Updated Document | Ji-Young Hartman, Claudia Woodbury |
 
 # **1\. Introduction** 
 
@@ -64,7 +52,7 @@ The purpose of this Software Test Plan (STP) is to define all testing procedures
 
 The purpose of this STP document is to detail any and all test cases associated with the CD Spec application. All plans and specific steps that will be taken during the testing process shall be documented here. This document will be utilized by both the Research and Development (R\&D) and Quality Assurance (QA) teams to test all possible cases within the scope of the CD Spec application.
 
-## **1.3 Definitions, Acronyms, and Abbreviations** {#1.3-definitions,-acronyms,-and-abbreviations}
+## **1.3 Definitions, Acronyms, and Abbreviations** 
 
 | CDSpec | Circular Dichroism Spectrometer; the application |
 | :---- | :---- |
@@ -128,7 +116,7 @@ Unit testing shall be the first stage of testing and shall be done to ensure tha
 
 Integration Testing shall follow after Unit testing, where QA members should see whether each integration test specified in the Testing Tracker is able to be executed.
 
-## **4.2 System Testing**
+## **4.3 System Testing**
 
 The application at this stage will be tested within different test environments by several different members of the QA team. The application must function in different web browsers as well as by different users.
 
@@ -144,7 +132,7 @@ All errors found will be recorded on the error log document. The QA member shall
 
 ## **6.1 Unit Testing Environment** 
 
-Unit Testing shall be performed on the QA tester’s computer using VS code. Before conducting their first ever test, the QA tester shall ensure they have completed all set-up steps, which are located in the docs folder within the CDSpec Github repo. They shall also create a new branch with the name “\<issue number\>-\<username\>”, as per the requirements listed in docs, to run their tests. Under no circumstances shall testers conduct their tests on the main or development branches. Extraordinary environments shall be recorded in the testing procedures themselves, and shall be followed accordingly.
+Unit Testing shall be performed on the QA tester’s computer using VS code. Before conducting their first ever test, the QA tester shall ensure they have completed all set-up steps, which are located in the **docs** folder within the CDSpec Github repo. They shall also create a new branch with the name **“\<issue number\>-\<username\>”**, as per the requirements listed in docs, to run their tests. Under no circumstances shall testers conduct their tests on the main or development branches. Extraordinary environments shall be recorded in the testing procedures themselves, and shall be followed accordingly.
 
 ## **6.2 System Testing Environment**
 
@@ -152,7 +140,7 @@ The System testing environment shall follow the same set-up and general specific
 
 # **7\. Test Procedures**
 
-A new document, called “STP Testing Tracking”, shall be created to list all testing procedures and to track the testing process. The document shall take note of the following information in the form of separate columns:
+The **"STP Testing Tracking"** and **"Test Results Template"** documents shall list all testing procedures and to track the testing process. The documents shall take note of the following information:
 
 * **Test \#**: An ID number associated with the test. Composed of an abbreviation of the SRS heading test is associated with and a unique number to differentiate it from other tests.  
 * **SRS \#:** The respective SRS requirement associated with the test.  
@@ -169,7 +157,6 @@ A new document, called “STP Testing Tracking”, shall be created to list all 
 * **Failed Result:** Short description of what happened instead of the expected result  
 * **Comment:** Any additional comments/updates about the test.
 
-Additionally the different columns within the STP Testing Tracking document have filter options allowing for easy sorting.
 
 # **8\. Miscellaneous:** 
 

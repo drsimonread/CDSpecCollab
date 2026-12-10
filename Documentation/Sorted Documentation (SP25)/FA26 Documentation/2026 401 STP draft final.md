@@ -9,7 +9,7 @@
 * [1.1 Purpose	2](#11-purpose)   
 * [1.2 Scope	2](#12-scope)   
 * [1.3 Definitions, Acronyms, and Abbreviations	2](#13-definitions-acronyms-and-abbreviations)   
-* [1.4 Document References	2](#14-document-references-14-document-references)   
+* [1.4 Document References	2](#14-document-references)   
 * [1.5 System Overview	3](#15-system-overview)   
 
 [**2\. Requirements to Be Tested	3**](#2-requirements-to-be-tested)   
@@ -62,7 +62,7 @@ The purpose of this STP document is to detail any and all test cases associated 
 | STP  | Software Test Plan |
 | UM | User Management |
 
-## **1.4 Document References** {#1.4-document-references}
+## **1.4 Document References**
 
 | STP Testing log | Document containing test details and specifics |
 | :---- | :---- |

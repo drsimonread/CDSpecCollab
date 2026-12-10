@@ -1,5 +1,187 @@
 /* These styles are generated from project.scss. */
 
+.about-intro {
+  text-align: center;
+}
+
+.about-instructions {
+  text-align: justify;
+  background-color: lightblue;
+}
+
+.about-section-heading {
+  font-size: 18px;
+}
+
+.run-metadata {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.run-metadata-text,
+.run-table {
+  width: 100%;
+}
+
+.run-metadata-text {
+  max-width: 100%;
+}
+
+.detail-graph {
+  width: 100%;
+  height: 100%;
+}
+
+.multi-graph {
+  width: 100%;
+  max-width: 100%;
+  height: 450px;
+}
+
+.multi-graph-container {
+  position: relative;
+  width: 100%;
+}
+
+.graph-control-overlay {
+  position: absolute;
+  top: 60%;
+  right: .5rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(-50%);
+}
+
+.graph-pan-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 2rem);
+  grid-template-rows: repeat(3, 1.75rem);
+  margin-bottom: .15rem;
+}
+
+#pan-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+#pan-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+#reset-pan {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+#pan-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+#pan-down {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.graph-pan-pad .btn {
+  width: 2rem;
+  height: 1.75rem;
+  padding: 0;
+  border-color: #000;
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+#pan-up,
+#pan-left,
+#pan-right,
+#pan-down {
+  font-size: .85rem;
+  font-weight: 900;
+  -webkit-text-stroke: .35px currentColor;
+}
+
+.graph-pan-pad .btn:hover {
+  border-color: #222;
+  background-color: #ffffff;
+  color: #fff;
+}
+
+.graph-pan-pad .btn:focus {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px #000;
+}
+
+.graph-pan-pad .graph-pan-pad-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.graph-zoom-pad .btn {
+  width: 2rem;
+  height: 1.75rem;
+  padding: 0;
+  border-color: #000;
+  background-color: #000;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.graph-zoom-pad .btn:hover {
+  border-color: #222;
+  background-color: #222;
+  color: #fff;
+}
+
+.graph-zoom-pad .btn:focus {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px #000;
+}
+
+.graph-plot-controls {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  margin-top: .2rem;
+}
+
+.graph-plot-controls .btn {
+  padding: .2rem .35rem;
+  border-color: #ffffff;
+  background-color: #7f7f7f;
+  color: #ffffff;
+  font-size: .7rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-direction: column;
+}
+
+.graph-plot-controls .btn:hover,
+.graph-plot-controls .btn[aria-pressed="true"] {
+  border-color: #222;
+  background-color: #000000;
+  color: #fff;
+}
+
+.graph-plot-controls .btn:focus {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px #000;
+}
+
 .alert-debug {
   color: black;
   background-color: white;

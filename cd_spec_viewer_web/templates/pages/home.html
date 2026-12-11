@@ -1,13 +1,8 @@
 {% extends "base.html" %} <!-- Extend the base template for page layout -->
-<html>
+
+{% block title %}CD Spec Viewer{% endblock title %}
 
 {% block content %}
-<head>
-    <title>CD Spec Viewer</title> <!-- Title of the page -->
-</head>
-
-<body>
-
     <h1>CD Spec Viewer</h1> <!-- Main header of the page -->
     <h2>Welcome to Dr. Sherrer's CD Spec Viewer</h2> <!-- Subheading welcoming users to the CD Spec Viewer -->
 
@@ -25,7 +20,4 @@
 
     <a href="https://cdspeccollab.smcm.edu/cdspec/">Continue to Website</a> <!-- Link to continue to the website -->
 
-</body>
-
-</html>
 {% endblock content %}

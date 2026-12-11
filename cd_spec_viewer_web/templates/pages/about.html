@@ -42,7 +42,7 @@
             {% if request.user.is_staff %}
             <!-- Check if the user is staff -->
             <h3 class="about-section-heading">Admin Site Information: </h3>
-            <p>You can visit the admin site by clicking on <a href="/admin/">Admin</a> at the top of the page.</p> <!-- Link to the admin site -->
+            <p>You can visit the admin site by clicking on <a href="{% url 'admin:index' %}">Admin</a> at the top of the page.</p> <!-- Link to the admin site -->
             <p>This will take you to the Admin Site where you can view database information about the CD spectrometer runs as well as all of the users and their connected emails.</p> <!-- Admin view details -->
             <p>You also have the ability to go to each individual user and change their group.</p> <!-- Admin ability to modify user groups -->
             <p>Currently, you can set a user as an Administrator and Student (if you see this block, you are a Master Administrator with staff status).</p> <!-- Admin permissions info -->

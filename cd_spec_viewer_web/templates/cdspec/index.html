@@ -46,7 +46,10 @@
                                         title: 'Uploaded By',
                                         data: 'upload_user_string',
                                         render: function(data) {
-                                                return '<a href="/cdspec/uploadedby=' + data + '">' + data + '</a>'
+                                                if (!data) {
+                                                        return '';
+                                                }
+                                                return '<a href="/cdspec/uploadedby=' + encodeURIComponent(data) + '">' + data + '</a>';
                                         }
                                 },
 				{
@@ -77,10 +80,12 @@
 			serverSide: true,
 			dom : 'Bfrtip',
 			buttons : [
+			{% if perms.cdspec.can_upload %}
 			{
 				text : "Upload",
 				action: function(){ window.location.href = "/cdspec/create"; }
 			},
+			{% endif %}
 			{
 				text : "Multi-Graph",
 				action: function(){

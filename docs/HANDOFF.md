@@ -6,7 +6,7 @@
   is Dr. Simon Read. 
 
  # Users and Data
-   There are three different acount types (Public, student, and administator.) Each upload is a 
+   There are three different account types (Public, student, and administator.) Each upload is a 
    CSV stored with visibility flags and prahped using plotly. Sign-in works with a CD Spec or good account.
 
   # Status as of 12/11/2026 (end of FA26 semester)
@@ -37,16 +37,16 @@
     status - 
     evidence - 
 
-    # Where does CdSpec run?
+      Where does Cd Spec run?
       CdSpec runs on a live website - cdspeccollab.smcm.edu which is hosted by SMCM OIT.
       The site uses both Django and PostreSQL. Developers use their own personal Google
       Cloud VMs to run the site. 
     
-##2. Access and Ownership
+## 2. Access and Ownership
      There are multiple service needed to work on CD Spec. Access requests go through our project
      manager, Dr. Simon Read. 
 
-     # Services Needed for Cd Spec
+      Services Needed for Cd Spec developers
      Github - drsimonread/CDSpecCollab
      Used for - source code, issues, documentation
 
@@ -58,16 +58,16 @@
      
      
 
-##3. Getting running
-     new and returning members of capstone should follow the guides posted in the docs folder, 
+## 3. Getting running
+     New and returning members of capstone should follow the guides posted in the docs folder, 
      starting with docs/00-start-here.md in order to make sure they are fully set up and prepared
      to contribute to the project. There are 15 guides in the docs folder for students to reference. 
 
-     # How to run the app 
+       How to run the app 
        start.sh in the repository root directory creates a python virtual environment with pyenv. 
        The Django server runs on port 8000. 
 
-##4. How the system works
+## 4. How the system works
      The design of the CdSpec system is documented in the following files.
      
      Document - FA26-SRS.md 
@@ -82,7 +82,7 @@
      Document - FA26-Traceability-Matrix.md
      What it covers - Requirments to test code and mapping
      
-##5. Current work in progress
+## 5. Current work in progress
 
     Templates, CSS, accesibility
     issues - issue43 phase 4, issue 45 phase 5, issue 6 CSS, issue 13 and 32 accessibility
@@ -93,8 +93,8 @@
     Documentation
     issues - issue 15 traceability matrix
 
-##6. known bugs/issues
+## 6. known bugs/issues
     Documentation on current known bugs.issues can be found in dev_docs/clean-up-plan.md
 
 
-##8. Advice
+## 8. Advice

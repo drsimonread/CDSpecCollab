@@ -216,17 +216,16 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 
 # EMAIL
 # ------------------------------------------------------------------------------
-# This is the account that sends confirmation and password reset messages. Its details come
-# from .env. With none there, emails are printed in the runserver terminal instead of being
-# sent, so the site works on a development VM with no email account at all.
+# With no email settings in .env, emails are printed in the runserver terminal instead of being
+# sent, so the site works on a development VM with no email account at all. The project's Google
+# account is federated (it has no password), so it cannot be used with the settings below; they
+# are for a mail service that takes a user name and password.
 EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
-EMAIL_HOST = os.getenv("EMAIL_HOST", "smtp.gmail.com")
+EMAIL_HOST = os.getenv("EMAIL_HOST", "localhost")
 EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
 EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "true").lower() == "true"
-EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "") # What email sends the confirmation email
-EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "") # An app password for that account
-# Do NOT use your email password, get an email app password from google security
-# https://itsupport.umd.edu/itsupport?id=kb_article_view&sysparm_article=KB0015112
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "") # The user name for the mail service
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "") # Its password; only ever in .env
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "CD Spec Viewer Web <noreply@example.com>") # Email address the
 # confirmation email appears as to the user
 EMAIL_TIMEOUT = 5 # If an email takes more that 5 seconds to send to the user, show error

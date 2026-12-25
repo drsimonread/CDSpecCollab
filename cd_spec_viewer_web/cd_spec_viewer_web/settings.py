@@ -8,16 +8,29 @@ with (UPDATE ON RELEASE)
 import os
 from datetime import timedelta
 
+from django.core.exceptions import ImproperlyConfigured
+from dotenv import load_dotenv
+
 # Paths used for file navigation by the program, setting the base directory
 # and then the program will navigate from there automatiocally
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Secrets (keys and passwords) are never written in this file. They live in a file called
+# .env beside manage.py, which git ignores; .env.example lists the names it needs, and
+# docs/09a-set-up-your-env-file.md shows how to fill it in.
+load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 
 # SECURITY WARNING: keep the secret key used in production secret!
 # Key used to pair with google and allows for google authentication
 # Sign in with google (needs to be changed to special email when released)
 # (UPDATE ON RELEASE)
-SECRET_KEY = ''
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "").strip()
+if not SECRET_KEY or SECRET_KEY == "your_django_secret_key_here":
+    raise ImproperlyConfigured(
+        "DJANGO_SECRET_KEY is not set. Copy cd_spec_viewer_web/.env.example to cd_spec_viewer_web/.env "
+        "and put a key of your own in it; docs/09a-set-up-your-env-file.md shows how."
+    )
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # When you go to a page with an error, when enabled this displays
@@ -117,11 +130,11 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': 'postgres',
-        'USER': 'postgres',
-        'PASSWORD': 'PASS',
-        'HOST': '127.0.0.1', # Means database is on same machine as the site
-        'PORT': '5432',
+        'NAME': os.getenv("POSTGRES_DB", "postgres"),
+        'USER': os.getenv("POSTGRES_USER", "postgres"),
+        'PASSWORD': os.getenv("POSTGRES_PASSWORD", ""), # from .env, never written here
+        'HOST': os.getenv("POSTGRES_HOST", "127.0.0.1"), # Means database is on same machine as the site
+        'PORT': os.getenv("POSTGRES_PORT", "5432"),
     }
 }
 
@@ -203,20 +216,18 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 
 # EMAIL
 # ------------------------------------------------------------------------------
-# The below line sends emails to the console rather than the intended recipient,
-# use for testing purposes
-# EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-
-# Sends confirmation emails using the gmail smtp backend. 
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST = "smtp.gmail.com"
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = "" # What email sends the confirmation email (UPDATE ON RELEASE)
-EMAIL_HOST_PASSWORD = "" # Needs to be gotten from host user email (UPDATE ON RELEASE)
+# This is the account that sends confirmation and password reset messages. Its details come
+# from .env. With none there, emails are printed in the runserver terminal instead of being
+# sent, so the site works on a development VM with no email account at all.
+EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
+EMAIL_HOST = os.getenv("EMAIL_HOST", "smtp.gmail.com")
+EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
+EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "true").lower() == "true"
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "") # What email sends the confirmation email
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "") # An app password for that account
 # Do NOT use your email password, get an email app password from google security
 # https://itsupport.umd.edu/itsupport?id=kb_article_view&sysparm_article=KB0015112
-DEFAULT_FROM_EMAIL = "CD Spec Viewer Web <noreply@example.com>" # Email address the
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "CD Spec Viewer Web <noreply@example.com>") # Email address the
 # confirmation email appears as to the user
 EMAIL_TIMEOUT = 5 # If an email takes more that 5 seconds to send to the user, show error
 SERVER_EMAIL = DEFAULT_FROM_EMAIL # Email that django uses for sending issues to admins

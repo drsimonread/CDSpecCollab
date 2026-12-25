@@ -7,7 +7,7 @@ flagged as "external" when emailing students)
 Username:
 [[cdspeccollab@gmail.com]{.underline}](mailto:cdspeccollab@gmail.com)
 
-Password: Seahawks2823
+Password: (removed from the repository; ask your instructor, and see docs/09a-set-up-your-env-file.md)
 
 This email is also the parent of the google api project "CD-Spec-Collab"
 which is how we're accessing the Gmail API. If an organization email is

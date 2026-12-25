@@ -48,9 +48,9 @@ Django Allauth for Logging in with Google:
 [https://pypi.org/project/django-gmailapi-backend/](https://pypi.org/project/django-gmailapi-backend/)  
 [https://developers.google.com/identity/protocols/oauth2](https://developers.google.com/identity/protocols/oauth2)
 
-Refresh Token: 1//0d-JOlkkWb8BBCgYIARAAGA0SNwF-L9Irrr5Xi4\_1aBffE0JOYLgK-dHm2oEjM7RaYq0QvJaOJBdsKBHqVNuDa8aKkylw3Ar3sXk
+Refresh Token: (removed from the repository)
 
-Access Token: ya29.a0AfH6SMAhwmlLe\_dW6xjUZS2WCcXtatSjqdp8JZX-OYW6Bq87aZzVnN8wxItrWRX1Na28oa4DVY8SSMSKKuGfMUkqxmvsImjZgPK5Nb50mS             \_XJzp\_QgvMnpbcLqUUK1myM2CB7R-5MvByuoX0xALO\_XxPywGL
+Access Token: (removed from the repository)
 
 Stuff QA Needs:
 
@@ -165,7 +165,7 @@ Superuser (please do not log in unless in R\&D)
 
 Username: cdspecsuperuser  
 Email: [sread@smcm.edu](mailto:sread@smcm.edu)  
-Password: C402@sUj21
+Password: (removed from the repository; ask your instructor)
 
 Permissions:
 

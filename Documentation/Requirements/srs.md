@@ -39,14 +39,14 @@ The software will not:
 
 ### 1.4 References
 
-- [SRS, Fall 2026 (version 5.0)](../Documentation/Core%20Documentation%20by%20Semester/2026FA%20Documentation/FA26-SRS.md)
-- [SRS, Spring 2023 (version 4.0)](../Documentation/Core%20Documentation%20by%20Semester/2023SP%20Documentation/SP23%20SRS.md)
-- [SRS, Fall 2022 (version 3.0)](../Documentation/Core%20Documentation%20by%20Semester/2022FA%20Documentation/FA22%20SRS.md)
-- [SRS, Spring 2021 (version 2.0)](../Documentation/Core%20Documentation%20by%20Semester/2021SP%20Documentation/SP21%20SRS.md)
-- [SRS, Fall 2020 (version 1.0)](../Documentation/Core%20Documentation%20by%20Semester/2020FA%20Documentation/FA20%20SRS.md)
-- [FAQ, March 22, 2021](../Documentation/Meetings%20with%20Client/2021.3.22%20FAQ.md)
-- [Client user-story notes](../Documentation/Meetings%20with%20Client/UserStory_Questions.md)
-- [Traceability matrix, Fall 2026](../Documentation/Core%20Documentation%20by%20Semester/2026FA%20Documentation/FA26-Traceability-Matrix.md), which uses the Fall 2026 SRS's numbering
+- [SRS, Fall 2026 (version 5.0)](../Core%20Documentation%20by%20Semester/2026FA%20Documentation/FA26-SRS.md)
+- [SRS, Spring 2023 (version 4.0)](../Core%20Documentation%20by%20Semester/2023SP%20Documentation/SP23%20SRS.md)
+- [SRS, Fall 2022 (version 3.0)](../Core%20Documentation%20by%20Semester/2022FA%20Documentation/FA22%20SRS.md)
+- [SRS, Spring 2021 (version 2.0)](../Core%20Documentation%20by%20Semester/2021SP%20Documentation/SP21%20SRS.md)
+- [SRS, Fall 2020 (version 1.0)](../Core%20Documentation%20by%20Semester/2020FA%20Documentation/FA20%20SRS.md)
+- [FAQ, March 22, 2021](../Meetings%20with%20Client/2021.3.22%20FAQ.md)
+- [Client user-story notes](../Meetings%20with%20Client/UserStory_Questions.md)
+- [Traceability matrix, Fall 2026](../Core%20Documentation%20by%20Semester/2026FA%20Documentation/FA26-Traceability-Matrix.md), which uses the Fall 2026 SRS's numbering
 
 ## 2. Overall Description
 
@@ -145,7 +145,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Accounts/test_req_001_sign_in.py`.
 
 #### REQ-002: Try again after a failed sign-in
 
@@ -164,7 +164,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Accounts/test_req_002_try_again_after_a_failed_sign_in.py`.
 
 #### REQ-003: Create an account
 
@@ -186,7 +186,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Accounts/test_req_003_create_an_account.py`.
 
 #### REQ-004: Give an account the Student or Administrator type
 
@@ -206,7 +206,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Accounts/test_req_004_give_an_account_a_type.py`.
 
 #### REQ-005: Sign in with a College Google account
 
@@ -227,7 +227,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Accounts/test_req_005_sign_in_with_google.py`; manual checks M-005-2, M-005-3 in `Tests/manual-checks.md`.
 
 #### REQ-006: Reset a forgotten password
 
@@ -248,7 +248,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Accounts/test_req_006_reset_a_forgotten_password.py`; manual check M-006-2 in `Tests/manual-checks.md`.
 
 #### REQ-007: Help with signing in
 
@@ -267,7 +267,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Accounts/test_req_007_help_with_signing_in.py`.
 
 #### REQ-008: Three account types with different permissions
 
@@ -290,7 +290,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Accounts/test_req_008_three_account_types.py`.
 
 #### REQ-009: Choose who can see a run
 
@@ -310,7 +310,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Accounts/test_req_009_choose_who_can_see_a_run.py`; manual check M-009-2 in `Tests/manual-checks.md`.
 
 ### 4.2 Runs: uploading, finding and downloading
 
@@ -333,7 +333,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Runs/test_req_010_index_of_runs.py`; manual check M-010-4 in `Tests/manual-checks.md`.
 
 #### REQ-011: Search, sort and filter runs
 
@@ -353,7 +353,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Runs/test_req_011_search_sort_and_filter_runs.py`.
 
 #### REQ-012: Upload a run
 
@@ -376,7 +376,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Runs/test_req_012_upload_a_run.py`.
 
 #### REQ-013: Describe a run in up to 2,000 characters
 
@@ -395,7 +395,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Runs/test_req_013_describe_a_run.py`.
 
 #### REQ-014: Edit a run's details
 
@@ -415,7 +415,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Runs/test_req_014_edit_a_runs_details.py`.
 
 #### REQ-015: Delete a run
 
@@ -435,7 +435,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Runs/test_req_015_delete_a_run.py`; manual check M-015-2 in `Tests/manual-checks.md`.
 
 #### REQ-016: Download a run's data
 
@@ -455,7 +455,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Runs/test_req_016_download_a_runs_data.py`; manual check M-016-2 in `Tests/manual-checks.md`.
 
 ### 4.3 Graphs
 
@@ -478,7 +478,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Graphs/test_req_017_graph_of_a_single_run.py`; manual checks M-017-2, M-017-3, M-017-4 in `Tests/manual-checks.md`.
 
 #### REQ-018: Show the voltage
 
@@ -498,7 +498,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Graphs/test_req_018_show_the_voltage.py`.
 
 #### REQ-019: Show data over time
 
@@ -516,7 +516,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Graphs/test_req_019_show_data_over_time.py`.
 
 #### REQ-020: Show temperature as a third axis
 
@@ -536,7 +536,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Graphs/test_req_020_temperature_as_a_third_axis.py`.
 
 #### REQ-021: Compare several runs on one graph
 
@@ -557,7 +557,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Graphs/test_req_021_compare_several_runs.py`.
 
 #### REQ-022: Choose what a comparison shows
 
@@ -577,7 +577,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Graphs/test_req_022_choose_what_a_comparison_shows.py`; manual check M-022-2 in `Tests/manual-checks.md`.
 
 #### REQ-023: Choose line colours
 
@@ -597,7 +597,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Graphs/test_req_023_choose_line_colours.py`; manual checks M-023-1, M-023-2, M-023-3 in `Tests/manual-checks.md`.
 
 #### REQ-024: Inspect points and zoom
 
@@ -617,7 +617,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Graphs/test_req_024_inspect_points_and_zoom.py`; manual checks M-024-1, M-024-2, M-024-3 in `Tests/manual-checks.md`.
 
 #### REQ-025: Add and subtract runs
 
@@ -635,7 +635,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Graphs/test_req_025_add_and_subtract_runs.py`.
 
 ### 4.4 Help and information
 
@@ -656,7 +656,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/HelpAndInformation/test_req_026_help_page.py`.
 
 #### REQ-027: About page
 
@@ -675,7 +675,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/HelpAndInformation/test_req_027_about_page.py`.
 
 ## 5. Non-Functional Requirements
 
@@ -703,7 +703,7 @@ None yet.
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/NonFunctional/test_req_029_quick_response.py`.
 
 ### 5.3 Accessibility
 
@@ -727,7 +727,7 @@ None yet.
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/NonFunctional/test_req_032_signed_in_on_several_devices.py`.
 
 ### 5.5 Usability and compatibility
 
@@ -749,7 +749,7 @@ None yet.
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/NonFunctional/test_req_028_works_in_current_browsers.py`; manual checks M-028-1, M-028-2 in `Tests/manual-checks.md`.
 
 #### REQ-030: Simple interface
 
@@ -767,7 +767,7 @@ None yet.
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/NonFunctional/test_req_030_simple_interface.py`.
 
 #### REQ-031: Usable by touch as well as mouse and keyboard
 
@@ -786,7 +786,7 @@ None yet.
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/NonFunctional/test_req_031_usable_by_touch.py`; manual checks M-031-1, M-031-2 in `Tests/manual-checks.md`.
 
 ## 6. External Interfaces
 

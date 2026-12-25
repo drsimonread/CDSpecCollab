@@ -13,13 +13,13 @@ import support
 
 class Req024InspectPointsAndZoom(support.RequirementTest):
 
-    @support.manual("M-024-1")
+    @support.in_browser("test_browser_run_page")
     def test_ac1_pointing_at_a_line_shows_the_values(self):
-        """AC 1: a person points at a line in the browser."""
+        """AC 1: checked in a real browser."""
 
-    @support.manual("M-024-2")
+    @support.in_browser("test_browser_run_page")
     def test_ac2_zoom_to_a_region_and_back(self):
-        """AC 2: a person zooms in and returns to the whole graph."""
+        """AC 2: checked in a real browser."""
 
     @support.manual("M-024-3")
     def test_ac3_a_chosen_point_stays_marked(self):

@@ -49,9 +49,9 @@ class Req015DeleteARun(support.RequirementTest):
 
         self.assertPageMatches(self.client.get(self.page), r"confirm\(")
 
-    @support.manual("M-015-2")
+    @support.in_browser("test_browser_run_page")
     def test_ac2_cancelling_the_confirmation_deletes_nothing(self):
-        """AC 2: a person presses Delete and then Cancel."""
+        """AC 2: checked in a real browser."""
 
     def test_ac3_deleted_run_is_gone_from_the_index_and_its_address(self):
         """AC 3: after deletion the run is not in the index, and its address is not found."""

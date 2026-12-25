@@ -20,9 +20,9 @@ class Req023ChooseLineColours(support.RequirementTest):
         second = support.make_run("Lysozyme, 60 C", public=True)
         self.response = self.client.get("/cdspec/multi/%d/%d/" % (first.pk, second.pk))
 
-    @support.manual("M-023-1")
+    @support.in_browser("test_browser_comparison")
     def test_ac1_each_run_starts_with_a_different_colour(self):
-        """AC 1: a person looks at the drawn graph."""
+        """AC 1: checked in a real browser."""
 
     def test_ac2_page_has_a_control_for_changing_a_lines_colour(self):
         """AC 2: the comparison page has a colour chooser."""
@@ -37,6 +37,6 @@ class Req023ChooseLineColours(support.RequirementTest):
         self.assertPageMatches(self.response, r"(?i)marker shapes")
         self.assertPageMatches(self.response, r"(?i)line styles")
 
-    @support.manual("M-023-3")
+    @support.in_browser("test_browser_comparison")
     def test_ac3_lines_differ_by_more_than_colour_when_first_drawn(self):
-        """AC 3: a person looks at the graph in greyscale."""
+        """AC 3: checked in a real browser."""

@@ -24,9 +24,9 @@ class Req022ChooseWhatAComparisonShows(support.RequirementTest):
             with self.subTest(quantity=quantity):
                 self.assertPageHas(response, "Display " + quantity)
 
-    @support.manual("M-022-2")
+    @support.in_browser("test_browser_comparison")
     def test_ac2_each_line_can_be_hidden_and_shown_again(self):
-        """AC 2: a person hides and shows lines in the browser."""
+        """AC 2: checked in a real browser."""
 
     @support.open_question("which parameters should be offered for comparison?")
     def test_ac3_which_parameters(self):

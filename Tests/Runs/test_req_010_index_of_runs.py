@@ -62,6 +62,6 @@ class Req010IndexOfRuns(support.RequirementTest):
 
         self.assertPageHas(response, "Multi-Graph")
 
-    @support.manual("M-010-4")
+    @support.in_browser("test_browser_index")
     def test_ac4_several_rows_can_be_selected(self):
-        """AC 4: a person ticks several rows in the browser."""
+        """AC 4: checked in a real browser."""

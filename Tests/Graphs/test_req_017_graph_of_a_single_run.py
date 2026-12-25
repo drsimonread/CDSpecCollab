@@ -36,13 +36,13 @@ class Req017GraphOfASingleRun(support.RequirementTest):
         self.assertPageHas(self.response, "NANOMETERS")
         self.assertPageHas(self.response, "CD [mdeg]")
 
-    @support.manual("M-017-2")
+    @support.in_browser("test_browser_run_page")
     def test_ac2_both_axes_are_labelled_on_the_graph(self):
-        """AC 2: a person reads the labels on the drawn graph."""
+        """AC 2: checked in a real browser."""
 
-    @support.manual("M-017-3")
+    @support.in_browser("test_browser_run_page")
     def test_ac3_axis_ranges_have_round_numbers(self):
-        """AC 3: a person reads the tick marks on the drawn graph."""
+        """AC 3: checked in a real browser."""
 
     def test_ac4_each_data_file_is_one_run(self):
         """AC 4: uploading two files makes two runs, each with its own points."""
@@ -57,6 +57,6 @@ class Req017GraphOfASingleRun(support.RequirementTest):
         self.assertEqual(SpecRun.objects.get(run_title="First file").data_points, 5)
         self.assertEqual(SpecRun.objects.get(run_title="Second file").data_points, 2)
 
-    @support.manual("M-017-4")
+    @support.in_browser("test_browser_run_page")
     def test_ac4_each_run_is_one_line(self):
-        """AC 4: a person counts the lines on the drawn graph."""
+        """AC 4: checked in a real browser."""

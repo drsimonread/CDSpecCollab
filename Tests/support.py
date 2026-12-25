@@ -43,10 +43,10 @@ STUDENT_PERMISSIONS = ("can_view_student", "can_upload")
 ADMINISTRATOR_PERMISSIONS = ("can_view_student", "can_view_all", "can_upload", "can_edit", "can_delete")
 
 # Uploaded files go to a temporary directory, never to the project's own.
-_media_root = tempfile.mkdtemp(prefix="cdspec-tests-")
+MEDIA_ROOT = tempfile.mkdtemp(prefix="cdspec-tests-")
 
 
-@override_settings(MEDIA_ROOT=_media_root)
+@override_settings(MEDIA_ROOT=MEDIA_ROOT)
 class RequirementTest(TestCase):
     """Base class for every requirement test.
 
@@ -62,22 +62,13 @@ class RequirementTest(TestCase):
 
     def setUp(self):
         super().setUp()
-        cache.clear()
-        site, created = Site.objects.get_or_create(
-            pk=settings.SITE_ID, defaults={"domain": "testserver", "name": "CD Spec Viewer"}
-        )
-        google = SocialApp.objects.create(
-            provider="google", name="Google (tests)", client_id="test-client", secret="test-secret"
-        )
-        google.sites.add(site)
-        _make_account_type(STUDENT, STUDENT_PERMISSIONS)
-        _make_account_type(ADMINISTRATOR, ADMINISTRATOR_PERMISSIONS)
+        prepare_database()
 
     @classmethod
     def tearDownClass(cls):
         super().tearDownClass()
         # Remove the files the tests uploaded.
-        shutil.rmtree(os.path.join(_media_root, "cdspecruns"), ignore_errors=True)
+        shutil.rmtree(os.path.join(MEDIA_ROOT, "cdspecruns"), ignore_errors=True)
 
     # Django's own assertContains prints the whole page when it fails. These
     # three say what was looked for, in one line. A page writes some
@@ -100,6 +91,21 @@ class RequirementTest(TestCase):
         """Fail unless the page matches this regular expression."""
         if not re.search(pattern, page_text(response)):
             self.fail("Nothing on the page at %s matches %r" % (response.request["PATH_INFO"], pattern))
+
+
+def prepare_database():
+    """Put into an empty database the three things every test needs (see
+    RequirementTest). The browser tests in Tests/Browser call this too."""
+    cache.clear()
+    site, created = Site.objects.get_or_create(
+        pk=settings.SITE_ID, defaults={"domain": "testserver", "name": "CD Spec Viewer"}
+    )
+    google, created = SocialApp.objects.get_or_create(
+        provider="google", defaults={"name": "Google (tests)", "client_id": "test-client", "secret": "test-secret"}
+    )
+    google.sites.add(site)
+    _make_account_type(STUDENT, STUDENT_PERMISSIONS)
+    _make_account_type(ADMINISTRATOR, ADMINISTRATOR_PERMISSIONS)
 
 
 def _make_account_type(name, permission_names):
@@ -309,6 +315,23 @@ def manual(check):
         @functools.wraps(test)
         def skipped(self, *args, **kwargs):
             self.skipTest("Manual check %s: see Tests/manual-checks.md" % check)
+        return skipped
+    return mark
+
+
+def in_browser(test_file):
+    """Mark an acceptance criterion that is checked in a real browser.
+
+    ``test_file`` is the name of the file in Tests/Browser that checks it,
+    for example "test_browser_layout". The test here is reported as
+    skipped, with that name, so that the requirement's own file still
+    lists every criterion. Tests/readme.md says how to run the browser
+    tests.
+    """
+    def mark(test):
+        @functools.wraps(test)
+        def skipped(self, *args, **kwargs):
+            self.skipTest("Checked in a browser: see Tests/Browser/%s.py" % test_file)
         return skipped
     return mark
 

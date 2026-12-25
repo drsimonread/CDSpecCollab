@@ -145,7 +145,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/Accounts/test_req_001_sign_in.py`.
+**Tests:** `Tests/Accounts/test_req_001_sign_in.py`; browser tests in `Tests/Browser/test_browser_journeys.py`.
 
 #### REQ-002: Try again after a failed sign-in
 
@@ -333,7 +333,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/Runs/test_req_010_index_of_runs.py`; manual check M-010-4 in `Tests/manual-checks.md`.
+**Tests:** `Tests/Runs/test_req_010_index_of_runs.py`; browser tests in `Tests/Browser/test_browser_index.py`.
 
 #### REQ-011: Search, sort and filter runs
 
@@ -353,7 +353,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/Runs/test_req_011_search_sort_and_filter_runs.py`.
+**Tests:** `Tests/Runs/test_req_011_search_sort_and_filter_runs.py`; browser tests in `Tests/Browser/test_browser_index.py`.
 
 #### REQ-012: Upload a run
 
@@ -376,7 +376,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/Runs/test_req_012_upload_a_run.py`.
+**Tests:** `Tests/Runs/test_req_012_upload_a_run.py`; browser tests in `Tests/Browser/test_browser_index.py`, `Tests/Browser/test_browser_journeys.py`.
 
 #### REQ-013: Describe a run in up to 2,000 characters
 
@@ -435,7 +435,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/Runs/test_req_015_delete_a_run.py`; manual check M-015-2 in `Tests/manual-checks.md`.
+**Tests:** `Tests/Runs/test_req_015_delete_a_run.py`; browser tests in `Tests/Browser/test_browser_run_page.py`.
 
 #### REQ-016: Download a run's data
 
@@ -478,7 +478,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/Graphs/test_req_017_graph_of_a_single_run.py`; manual checks M-017-2, M-017-3, M-017-4 in `Tests/manual-checks.md`.
+**Tests:** `Tests/Graphs/test_req_017_graph_of_a_single_run.py`; browser tests in `Tests/Browser/test_browser_journeys.py`, `Tests/Browser/test_browser_run_page.py`.
 
 #### REQ-018: Show the voltage
 
@@ -498,7 +498,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/Graphs/test_req_018_show_the_voltage.py`.
+**Tests:** `Tests/Graphs/test_req_018_show_the_voltage.py`; browser tests in `Tests/Browser/test_browser_run_page.py`.
 
 #### REQ-019: Show data over time
 
@@ -557,7 +557,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/Graphs/test_req_021_compare_several_runs.py`.
+**Tests:** `Tests/Graphs/test_req_021_compare_several_runs.py`; browser tests in `Tests/Browser/test_browser_comparison.py`, `Tests/Browser/test_browser_index.py`.
 
 #### REQ-022: Choose what a comparison shows
 
@@ -577,7 +577,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/Graphs/test_req_022_choose_what_a_comparison_shows.py`; manual check M-022-2 in `Tests/manual-checks.md`.
+**Tests:** `Tests/Graphs/test_req_022_choose_what_a_comparison_shows.py`; browser tests in `Tests/Browser/test_browser_comparison.py`.
 
 #### REQ-023: Choose line colours
 
@@ -597,7 +597,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/Graphs/test_req_023_choose_line_colours.py`; manual checks M-023-1, M-023-2, M-023-3 in `Tests/manual-checks.md`.
+**Tests:** `Tests/Graphs/test_req_023_choose_line_colours.py`; manual check M-023-2 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_comparison.py`.
 
 #### REQ-024: Inspect points and zoom
 
@@ -617,7 +617,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/Graphs/test_req_024_inspect_points_and_zoom.py`; manual checks M-024-1, M-024-2, M-024-3 in `Tests/manual-checks.md`.
+**Tests:** `Tests/Graphs/test_req_024_inspect_points_and_zoom.py`; manual check M-024-3 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_run_page.py`.
 
 #### REQ-025: Add and subtract runs
 
@@ -749,7 +749,7 @@ None yet.
 
 **Issues:** None yet.
 
-**Tests:** `Tests/NonFunctional/test_req_028_works_in_current_browsers.py`; manual checks M-028-1, M-028-2 in `Tests/manual-checks.md`.
+**Tests:** `Tests/NonFunctional/test_req_028_works_in_current_browsers.py`; manual checks M-028-1, M-028-2 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_script_errors.py`.
 
 #### REQ-030: Simple interface
 
@@ -786,7 +786,7 @@ None yet.
 
 **Issues:** None yet.
 
-**Tests:** `Tests/NonFunctional/test_req_031_usable_by_touch.py`; manual checks M-031-1, M-031-2 in `Tests/manual-checks.md`.
+**Tests:** `Tests/NonFunctional/test_req_031_usable_by_touch.py`; manual check M-031-2 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_index.py`, `Tests/Browser/test_browser_layout.py`.
 
 ## 6. External Interfaces
 

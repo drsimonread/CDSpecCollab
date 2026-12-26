@@ -30,7 +30,7 @@ Notice that the tests never touch the site's real data: Django makes a separate,
 
 Before the first run, the site needs its `.env` file (see `docs/09a-set-up-your-env-file.md`), and PostgreSQL must be running, because the tests make their own database beside the real one (it is called `test_` followed by the real database's name). The database user in your `.env` file must be allowed to create a database; the `postgres` user is.
 
-Notice that an account type (Public, Student, Administrator) is a "group" that an administrator sets up by hand in the administration site. The tests build the Student and Administrator groups themselves, with the permissions REQ-008 describes (see `support.py`), so they check the site's rules, not the groups in any one database. If the live site's groups are set up differently, these tests will not notice.
+Notice that an account type (Public, Student, Administrator) is a "group" that an administrator sets up by hand in the administration site. The tests build the Student and Administrator groups themselves, with the permissions REQ-008 describes (see `support.py`), so they check the site's rules, not the groups in any one database. If a database's groups are set up differently, these tests will not notice.
 
 ## Running the browser tests
 
@@ -165,7 +165,7 @@ Test files are named `test_req_` followed by the requirement's number and a few 
 - Anything a person has to judge: whether the text is the client's, whether a picture is suitable, how a page looks on a real phone. Those are manual checks.
 - Speed, and behaviour under many users at once.
 - Other operating systems and real devices. The browser tests use Chrome unless you ask for another browser.
-- The live site's own set-up (its keys, its web server, its real database).
+- A released site's own set-up (its keys, its web server, its real database).
 
 ## Acknowledgement
 

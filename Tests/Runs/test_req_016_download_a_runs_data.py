@@ -39,7 +39,7 @@ class Req016DownloadARunsData(support.RequirementTest):
 
     @support.manual("M-016-2")
     def test_ac2_downloaded_file_matches_the_upload(self):
-        """AC 2: a person downloads a run on the live site and compares it with the original."""
+        """AC 2: a person downloads a run on the running site and compares it with the original."""
 
     @support.open_question("in which format: the original file, a tidied CSV, or both?")
     def test_ac3_download_format(self):

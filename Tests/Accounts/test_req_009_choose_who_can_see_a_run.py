@@ -68,7 +68,7 @@ class Req009ChooseWhoCanSeeARun(support.RequirementTest):
 
     @support.manual("M-009-2")
     def test_ac2_hidden_runs_file_is_downloaded_only_by_administrators(self):
-        """AC 2: a person tries the file's address on the live site while signed out."""
+        """AC 2: a person tries the file's address behind a real web server while signed out."""
 
     def test_ac3_administrator_can_change_visibility_afterwards(self):
         """AC 3: editing a run can make it visible to the public."""

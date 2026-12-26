@@ -123,7 +123,7 @@ A restricted key is worth much less to anyone who finds it.
 5. Under **Application restrictions**, leave **None** selected.
 6. Click **Save**.
 
-Notice that we leave the application restriction off. The site uses the one key in two places: in the browser, to draw the map, and on your VM, to look up addresses. Google allows only one kind of application restriction per key, so restricting it to web pages would break the address lookup. That is acceptable for a development key that only you hold; the live site uses separate, tighter keys.
+Notice that we leave the application restriction off. The site uses the one key in two places: in the browser, to draw the map, and on your VM, to look up addresses. Google allows only one kind of application restriction per key, so restricting it to web pages would break the address lookup. That is acceptable for a development key that only you hold; a released site would use separate, tighter keys.
 
 #### Step 10: Put the key in your `.env`
 
@@ -174,7 +174,7 @@ To follow a password reset link while developing:
 
 Neither project has an email account that a program can sign in to. CDSpecCollab's account is a "federated" Google account: you sign in to it through the College's own sign-in page, and Google holds no password for it. That is good for security, but it means a program cannot sign in to it with a user name and a password, so there is nothing to put in `.env`, and nothing for anyone to give you.
 
-Obviously, then, real email cannot be sent from your VM. Sending real messages from the live site is arranged by your instructor with the Office of Information Technology; it is not something you set up, and you do not need it to develop or test.
+Obviously, then, real email cannot be sent from your VM. Sending real messages from the released site is arranged by your instructor with the Office of Information Technology; it is not something you set up, and you do not need it to develop or test.
 
 BEWARE: if you find an email address with a password, or a "token", written in an old document, an old branch or a teammate's notes, do not use it and do not copy it anywhere. Tell your instructor where you found it.
 

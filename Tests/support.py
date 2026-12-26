@@ -35,7 +35,7 @@ PUBLIC = "Public"
 STUDENT = "Student"
 ADMINISTRATOR = "Administrator"
 
-# What a Student may do, as REQ-008 describes it. On the live site an account
+# What a Student may do, as REQ-008 describes it. An account
 # type is a "group" that an administrator sets up by hand in the
 # administration site; the tests build the same groups here, so they test the
 # site's rules and not whatever groups one database happens to hold.

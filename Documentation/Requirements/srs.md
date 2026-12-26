@@ -702,12 +702,13 @@ Requirements about how well the software works rather than what it does, in the 
 
 1. Debug mode is off unless the `.env` file turns it on.
 2. The site answers only to the host names the `.env` file lists.
+3. The site hands out uploaded files only; an address under `/media/` never returns the site's own code or its `.env` file.
 
 **Source:** Reading of the site's settings, December 2026. No earlier document asks for it.
 
-**Issues:** #59 (D-1.1), #91 (tests for D-1.1).
+**Issues:** #59 (D-1.1), #91 (tests for D-1.1), #105 (D-1.5), #106 (tests for D-1.5).
 
-**Tests:** None yet; asked for in #91.
+**Tests:** None yet; asked for in #91 and #106.
 
 ### 5.2 Performance
 

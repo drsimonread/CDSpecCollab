@@ -39,8 +39,7 @@ Docker Cheatsheet
 
 Logins that were sent out are for SMCM virtual machine.  
 I have opened up port 443 on the   
-app server (40.76.241.34)  
-Port 22 for ssh
+app server (removed from the repository; ask your instructor)
 
 Django Allauth for Logging in with Google:  
 [http://www.marinamele.com/user-authentication-with-google-using-django-allauth](http://www.marinamele.com/user-authentication-with-google-using-django-allauth)
@@ -70,15 +69,15 @@ What platform can this run on? Like Windows 10 Version \#
 Does it require the user to install any API’s or Drivers?  
 Does this require any specific web browsers or internet access?
 
-All logins on port 22
+Logins: (removed from the repository; ask your instructor)
 
-1\. App server that has Django installed IP Address: 40.76.241.34 and private IP: 10.0.0.4
+1\. App server that has Django installed IP addresses: (removed from the repository; ask your instructor)
 
-2\. DB server that has PostgreSQL installed: 52.152.168.208 and private IP: 10.0.0.5
+2\. DB server that has PostgreSQL installed: IP addresses (removed from the repository; ask your instructor)
 
 3\. Location of the postgres executable on DB server: /usr/lib/postgresql/13/bin/postgres
 
-Right now the servers are only accessible via ssh/scp/winscp etc. on port 22 over the internet. Once you have the services you want running let me know and I'll open those ports up as needed. Traffice between the two servers over their private IPs should be unobstructed. I will send the csv file with all the passwords today via separate email. 
+How the servers are reached: (removed from the repository; ask your instructor). Once you have the services you want running let me know and I'll open those ports up as needed. Traffice between the two servers over their private IPs should be unobstructed. I will send the csv file with all the passwords today via separate email. 
 
 Regards,
 
@@ -163,7 +162,7 @@ PID bug:
 ![][image2]  
 Superuser (please do not log in unless in R\&D)
 
-Username: cdspecsuperuser  
+Username: (removed from the repository; ask your instructor)  
 Email: [sread@smcm.edu](mailto:sread@smcm.edu)  
 Password: (removed from the repository; ask your instructor)
 

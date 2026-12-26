@@ -121,6 +121,8 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 | REQ-030 | Simple interface | Draft |
 | REQ-031 | Usable by touch as well as mouse and keyboard | Draft |
 | REQ-032 | Signed in on several devices at once | Draft |
+| REQ-033 | Safe settings on the live site | Draft |
+| REQ-034 | Meets WCAG 2.1 at level AA | Draft |
 
 ## 4. Functional Requirements
 
@@ -143,7 +145,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.1, 2.1.1.2; section 5 of the same document.
 
-**Issues:** None yet.
+**Issues:** #74 (D-4.3).
 
 **Tests:** `Tests/Accounts/test_req_001_sign_in.py`; browser tests in `Tests/Browser/test_browser_journeys.py`.
 
@@ -265,7 +267,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.1.5.
 
-**Issues:** None yet.
+**Issues:** #81 (D-6.1).
 
 **Tests:** `Tests/Accounts/test_req_007_help_with_signing_in.py`.
 
@@ -285,10 +287,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 4. A page or action the user's type does not allow is refused with a message, including when its address is typed in directly.
 5. [Open question for the client: may a Student edit runs? The account-type requirements (2.8.1.2) say Students can edit; the upload requirements (2.6.1, 2.6.2) say upload and edit are "admin only"; the 2021 FAQ says only an administrator can edit, even the uploader's own run.]
 6. [Open question for the client: can a visitor who is not signed in see public runs, or is a Public account needed?]
+7. A newly installed copy of the site has the Student and Administrator account types, without anybody making them by hand.
 
-**Source:** SRS Fall 2026 2.5.2, 2.8.1, 2.8.1.1, 2.8.1.2, 2.8.1.3; section 1.5 of the same document; FAQ, March 22, 2021.
+**Source:** SRS Fall 2026 2.5.2, 2.8.1, 2.8.1.1, 2.8.1.2, 2.8.1.3; section 1.5 of the same document; FAQ, March 22, 2021; criterion 7 found by test, December 2026.
 
-**Issues:** None yet.
+**Issues:** #60 (D-1.2), #92 (tests for D-1.2).
 
 **Tests:** `Tests/Accounts/test_req_008_three_account_types.py`.
 
@@ -308,7 +311,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.5.2; FAQ, March 22, 2021.
 
-**Issues:** None yet.
+**Issues:** #64 (D-2.1), #66 (D-2.3), #94 (tests for D-2.3).
 
 **Tests:** `Tests/Accounts/test_req_009_choose_who_can_see_a_run.py`; manual check M-009-2 in `Tests/manual-checks.md`.
 
@@ -328,10 +331,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 2. It lists only runs the user's account type may see (REQ-008, REQ-009).
 3. Choosing a run's title opens that run's page (REQ-017).
 4. Several rows can be selected at once, to compare them (REQ-021).
+5. A user's index also lists the runs that user uploaded, whoever else may see them. (Assumed from the site as built; to be confirmed with the client.)
 
-**Source:** SRS Fall 2026 2.5.1.
+**Source:** SRS Fall 2026 2.5.1; criterion 5 found by test, December 2026.
 
-**Issues:** None yet.
+**Issues:** #73 (D-4.2).
 
 **Tests:** `Tests/Runs/test_req_010_index_of_runs.py`; browser tests in `Tests/Browser/test_browser_index.py`.
 
@@ -351,7 +355,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.5.3; client user-story notes (undated), questions 13 to 15.
 
-**Issues:** None yet.
+**Issues:** #72 (D-4.1), #73 (D-4.2).
 
 **Tests:** `Tests/Runs/test_req_011_search_sort_and_filter_runs.py`; browser tests in `Tests/Browser/test_browser_index.py`.
 
@@ -371,10 +375,12 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 4. A file that is not in that format is refused with a message saying what is wrong, and no run is made.
 5. After a successful upload the user sees the new run's page.
 6. [Open question for the client: which file types? The SRS says "CSV or Text File" and "2 document types"; the 2021 FAQ and the site accept only .csv.]
+7. The protein concentration, the path length and the number of amino acids must each be greater than zero.
+8. The run's page shows the file's extended data.
 
-**Source:** SRS Fall 2026 2.6.1, 2.9.1; FAQ, March 22, 2021; client user-story notes (undated).
+**Source:** SRS Fall 2026 2.6.1, 2.9.1; FAQ, March 22, 2021; client user-story notes (undated); criteria 7 and 8 found by test, December 2026.
 
-**Issues:** None yet.
+**Issues:** #65 (D-2.2), #93 (tests for D-2.2), #69 (D-3.1), #96 (tests for D-3.1), #70 (D-3.2), #97 (tests for D-3.2).
 
 **Tests:** `Tests/Runs/test_req_012_upload_a_run.py`; browser tests in `Tests/Browser/test_browser_index.py`, `Tests/Browser/test_browser_journeys.py`.
 
@@ -430,10 +436,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 1. The run's page offers "Delete" only to administrators.
 2. Deleting asks for confirmation first.
 3. A deleted run no longer appears in the index, in graphs or at its old address.
+4. A user who may not delete a run is returned to the run's page, with a message.
 
-**Source:** section 1.5 of the same document; the site's About page.
+**Source:** section 1.5 of the same document; the site's About page; criterion 4 found by test, December 2026.
 
-**Issues:** None yet.
+**Issues:** #67 (D-2.4), #95 (tests for D-2.4).
 
 **Tests:** `Tests/Runs/test_req_015_delete_a_run.py`; browser tests in `Tests/Browser/test_browser_run_page.py`.
 
@@ -496,7 +503,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.10.2.1; client user-story notes (undated), question 8.
 
-**Issues:** None yet.
+**Issues:** #76 (D-5.1).
 
 **Tests:** `Tests/Graphs/test_req_018_show_the_voltage.py`; browser tests in `Tests/Browser/test_browser_run_page.py`.
 
@@ -514,7 +521,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.10.2.2; client user-story notes (undated).
 
-**Issues:** None yet.
+**Issues:** #79 (D-5.4).
 
 **Tests:** `Tests/Graphs/test_req_019_show_data_over_time.py`.
 
@@ -534,7 +541,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.10.1.3; client user-story notes (undated), question 8.
 
-**Issues:** None yet.
+**Issues:** #78 (D-5.3).
 
 **Tests:** `Tests/Graphs/test_req_020_temperature_as_a_third_axis.py`.
 
@@ -555,7 +562,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.10.1, 2.10.2.3; FAQ, March 22, 2021; client user-story notes (undated), questions 2, 3 and 10.
 
-**Issues:** None yet.
+**Issues:** #64 (D-2.1), #77 (D-5.2).
 
 **Tests:** `Tests/Graphs/test_req_021_compare_several_runs.py`; browser tests in `Tests/Browser/test_browser_comparison.py`, `Tests/Browser/test_browser_index.py`.
 
@@ -633,7 +640,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** client user-story notes (undated), question 12.
 
-**Issues:** None yet.
+**Issues:** #79 (D-5.4).
 
 **Tests:** `Tests/Graphs/test_req_025_add_and_subtract_runs.py`.
 
@@ -654,7 +661,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.4.1, 2.4.2.
 
-**Issues:** None yet.
+**Issues:** #81 (D-6.1).
 
 **Tests:** `Tests/HelpAndInformation/test_req_026_help_page.py`.
 
@@ -683,7 +690,24 @@ Requirements about how well the software works rather than what it does, in the 
 
 ### 5.1 Security
 
-None yet.
+#### REQ-033: Safe settings on the live site
+
+**Status:** Draft
+
+**Statement:** The site runs with settings that are safe for public use unless a developer deliberately chooses otherwise.
+
+**Reason:** In Django's debug mode, any error shows a visitor the site's code, settings and database queries.
+
+**Acceptance criteria:**
+
+1. Debug mode is off unless the `.env` file turns it on.
+2. The site answers only to the host names the `.env` file lists.
+
+**Source:** Reading of the site's settings, December 2026. No earlier document asks for it.
+
+**Issues:** #59 (D-1.1), #91 (tests for D-1.1).
+
+**Tests:** None yet; asked for in #91.
 
 ### 5.2 Performance
 
@@ -707,7 +731,29 @@ None yet.
 
 ### 5.3 Accessibility
 
-None yet.
+#### REQ-034: Meets WCAG 2.1 at level AA
+
+**Status:** Draft
+
+**Statement:** Every page meets the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA.
+
+**Reason:** Web sites of public colleges must be usable by people with disabilities. These criteria are the parts of WCAG a test can check, and the parts the site is known to miss.
+
+**Acceptance criteria:**
+
+1. Each graph has a sentence saying what it shows, and the page gives the same data as a table.
+2. Every form control and text box has a label.
+3. Every page has a title of its own, which names the page (a run's title names the run).
+4. Every page has a "skip to content" link as its first control, one main region and one top-level heading.
+5. All text has a contrast of 4.5:1 or better against its background, at every size.
+6. An automatic checker (axe-core), run on every page signed out, as a Student and as an Administrator, reports no failure.
+7. Every function can be used with the keyboard alone, and the control that has the focus can always be seen.
+
+**Source:** WCAG 2.1; open issues 13, 32 and 45; an automatic check of every page, December 2026.
+
+**Issues:** #83 (D-7.1), #98 (tests for D-7.1), #84 (D-7.2), #85 (D-7.3), #87 (D-7.5), #99 (tests for D-7.5), #88 (D-7.6), #100 (tests for D-7.6), #89 (D-7.7).
+
+**Tests:** None yet; asked for in #98, #99, #100.
 
 ### 5.4 Reliability and availability
 
@@ -744,10 +790,11 @@ None yet.
 1. Every page works in the current versions of Google Chrome, Mozilla Firefox and Microsoft Edge.
 2. No plug-in, driver or other installation is asked of the user.
 3. [Open question for the client: Safari is named in the system requirements (3.2) but not in the delivery list (6).]
+4. Every page works when the browser can reach the site and nothing else: the site serves its own script libraries. (Assumed from the site as built; to be confirmed with the client.)
 
-**Source:** SRS Fall 2026, sections 3.2 and 6.
+**Source:** SRS Fall 2026, sections 3.2 and 6; criterion 4 found by test, December 2026.
 
-**Issues:** None yet.
+**Issues:** #61 (D-1.3).
 
 **Tests:** `Tests/NonFunctional/test_req_028_works_in_current_browsers.py`; manual checks M-028-1, M-028-2 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_script_errors.py`.
 
@@ -784,7 +831,7 @@ None yet.
 
 **Source:** SRS Fall 2026, sections 3.1 and 4.
 
-**Issues:** None yet.
+**Issues:** #86 (D-7.4).
 
 **Tests:** `Tests/NonFunctional/test_req_031_usable_by_touch.py`; manual check M-031-2 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_index.py`, `Tests/Browser/test_browser_layout.py`.
 
@@ -877,6 +924,10 @@ These are recorded as open questions in the requirements named.
 - Which file types can be uploaded: "CSV or Text File" in every SRS, .csv only in the FAQ and the site (REQ-012).
 - Whether there is a limit on failed sign-ins (REQ-002).
 - Which browsers are supported: Safari appears in one list and not the other (REQ-028).
+
+### 8.4 Requirements added from testing
+
+These come from no earlier document. They record what running and reading the site showed it must do, so that each fault has an acceptance criterion and a test. REQ-033 and REQ-034 are new. Criteria were added at the end of REQ-008, REQ-010, REQ-012, REQ-015 and REQ-028.
 
 ---
 

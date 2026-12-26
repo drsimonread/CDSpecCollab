@@ -14,6 +14,9 @@ Acceptance criteria (from Documentation/Requirements/srs.md):
 5. After a successful upload the user sees the new run's page.
 6. [Open question for the client: which file types? The SRS says "CSV or Text File" and "2
    document types"; the 2021 FAQ and the site accept only .csv.]
+7. The protein concentration, the path length and the number of amino acids must each be greater
+   than zero.
+8. The run's page shows the file's extended data.
 """
 import json
 

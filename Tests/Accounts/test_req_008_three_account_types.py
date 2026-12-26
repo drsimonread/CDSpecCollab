@@ -18,6 +18,8 @@ Acceptance criteria (from Documentation/Requirements/srs.md):
    run.]
 6. [Open question for the client: can a visitor who is not signed in see public runs, or is a
    Public account needed?]
+7. A newly installed copy of the site has the Student and Administrator account types, without
+   anybody making them by hand.
 """
 from django.urls import reverse
 

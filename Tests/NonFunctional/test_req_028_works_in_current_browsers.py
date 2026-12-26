@@ -10,6 +10,8 @@ Acceptance criteria (from Documentation/Requirements/srs.md):
 2. No plug-in, driver or other installation is asked of the user.
 3. [Open question for the client: Safari is named in the system requirements (3.2) but not in
    the delivery list (6).]
+4. Every page works when the browser can reach the site and nothing else: the site serves its
+   own script libraries. (Assumed from the site as built; to be confirmed with the client.)
 """
 import support
 

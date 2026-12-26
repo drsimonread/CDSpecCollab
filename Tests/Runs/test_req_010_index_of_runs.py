@@ -9,6 +9,8 @@ Acceptance criteria (from Documentation/Requirements/srs.md):
 2. It lists only runs the user's account type may see (REQ-008, REQ-009).
 3. Choosing a run's title opens that run's page (REQ-017).
 4. Several rows can be selected at once, to compare them (REQ-021).
+5. A user's index also lists the runs that user uploaded, whoever else may see them. (Assumed
+   from the site as built; to be confirmed with the client.)
 """
 from django.urls import reverse
 

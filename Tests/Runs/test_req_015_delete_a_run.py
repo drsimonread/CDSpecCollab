@@ -7,6 +7,7 @@ Acceptance criteria (from Documentation/Requirements/srs.md):
 1. The run's page offers "Delete" only to administrators.
 2. Deleting asks for confirmation first.
 3. A deleted run no longer appears in the index, in graphs or at its old address.
+4. A user who may not delete a run is returned to the run's page, with a message.
 """
 from django.urls import reverse
 

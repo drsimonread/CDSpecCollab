@@ -8,7 +8,7 @@ Notice that some things a person could check are not in this list, because a pro
 
 ## How to do a check
 
-1. Start the site (run `bash start.sh` in the repository's top directory), or open the live site.
+1. Start the site (run `bash start.sh` in the repository's top directory).
 2. Find the check below by its number.
 3. Follow its steps, in order.
 4. Compare what you see with the line beginning "Expect".
@@ -51,7 +51,7 @@ Expect: the message saying an email has been sent appears below the field for th
 
 ### M-009-2: A hidden run's file is downloaded only by Administrators (REQ-009)
 
-Do this on the live site, because the development server does not serve files the same way.
+This check needs the site running behind a real web server (nginx), as it will be when it is released, because the development server does not serve files the same way. Until then it cannot be done.
 
 1. As an Administrator, upload a run with neither visibility box ticked.
 2. Open the run's page.

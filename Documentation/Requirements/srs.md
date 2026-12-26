@@ -35,7 +35,7 @@ The software will not:
 | Multi-graph | A graph showing several runs together. Earlier documents also say "compare contrast" |
 | Public, Student, Administrator | The three account types (REQ-008) |
 | Visibility | Who may see a run: the public, students, or administrators only (REQ-009) |
-| OIT | The College's Office of Information Technology, which hosts the live site |
+| OIT | The College's Office of Information Technology |
 
 ### 1.4 References
 
@@ -64,7 +64,7 @@ The application continues a system first built by the capstone classes of Fall 2
 
 ### 2.3 Operating environment
 
-- The live site, `cdspeccollab.smcm.edu`, is hosted by OIT on two servers: a web server (nginx in front of Django) and a PostgreSQL database server (meeting of Sept. 22, 2022).
+- This version has not been released. Hosting is to be agreed with OIT; the meeting of Sept. 22, 2022 described two servers: a web server (nginx in front of Django) and a PostgreSQL database server.
 - Developers run the application on their own Google Cloud virtual machines, with Python, Django and PostgreSQL (the student guides in this folder).
 - Users need a computer or tablet with a current web browser (REQ-028) and an internet connection. The earlier SRS's hardware list (2 GB of memory, a 2 GHz processor, a 360p display) describes any such device and is not kept as requirements.
 - [Open question: the earlier SRS says "the system shall run on Windows 11, Version 22H2". The servers run Linux and users need only a browser; if this meant the lab computer beside the instrument, say so here.]
@@ -72,14 +72,14 @@ The application continues a system first built by the capstone classes of Fall 2
 ### 2.4 Constraints
 
 - Every page must meet WCAG 2.1 AA.
-- The site is hosted by OIT, which controls the servers, the site's certificate and what may be deployed.
+- Hosting is OIT's to decide: it controls the servers, the site's certificate and what may be released.
 - The application is written in Python with Django, with a PostgreSQL database.
 - Keys and passwords are never kept in the repository (student guide 09a).
 
 ### 2.5 Assumptions and dependencies
 
 - The spectrometer's software goes on exporting runs in the format the application reads.
-- Account confirmation and password reset depend on the site being able to send email; how the live site sends it is not settled (the meeting notes of Oct. 17, 2024 describe sign-in failing when it cannot).
+- Account confirmation and password reset depend on the site being able to send email; how the released site will send it is not settled (the meeting notes of Oct. 17, 2024 describe sign-in failing when it cannot).
 - Signing in with Google depends on a Google Cloud project owned by the College or the client.
 - OIT keeps the site's certificate current.
 
@@ -121,7 +121,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 | REQ-030 | Simple interface | Draft |
 | REQ-031 | Usable by touch as well as mouse and keyboard | Draft |
 | REQ-032 | Signed in on several devices at once | Draft |
-| REQ-033 | Safe settings on the live site | Draft |
+| REQ-033 | Safe settings by default | Draft |
 | REQ-034 | Meets WCAG 2.1 at level AA | Draft |
 
 ## 4. Functional Requirements
@@ -690,7 +690,7 @@ Requirements about how well the software works rather than what it does, in the 
 
 ### 5.1 Security
 
-#### REQ-033: Safe settings on the live site
+#### REQ-033: Safe settings by default
 
 **Status:** Draft
 

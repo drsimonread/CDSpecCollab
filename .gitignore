@@ -10,3 +10,6 @@ db.sqlite3
 .env
 venv/
 .DS_Store
+
+# Test summaries, rewritten by every run
+Tests/Results/

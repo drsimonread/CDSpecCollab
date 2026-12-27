@@ -55,7 +55,7 @@ During each iteration, the requirements lead and anyone not fully occupied with 
 During the same iteration, the developers build the requirements made Ready in the previous one:
 
 1. At iteration planning, the team, led by the release manager, chooses which Ready requirements to build. Each developer takes an issue and agrees a rough size for it with the release manager: small (about a class), medium (about a week) or large (the whole iteration). The size is written on the issue.
-2. Each developer makes a branch `issue_number-username` from `development`, builds, commits with the issue number and requirement identifier in the message, and merges into `development` once the work is functional and secure (student guides 09 to 13).
+2. Each developer makes a branch `issue_number-username` from `development`, builds, commits with the issue number and requirement identifier in the message, and merges into `development` once the work is functional and secure (onboarding guides 13 to 17).
 3. Throughout the iteration, the release manager checks in with the developers to see that progress is being made, and each week sends the instructor a short report: every stall (an issue whose owner has made no commits), and what was done about it. The instructor acts on any stall that lasts a week. The release manager may move work between people, or back to Ready for a later iteration, whenever the check-ins show it is needed, and says so in the same report.
 4. The QA lead runs the acceptance tests against `development`, and moves a requirement's card to **Verified** when they pass.
 5. At the iteration review, the team demonstrates the Verified requirements to the client.

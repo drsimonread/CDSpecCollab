@@ -2,7 +2,7 @@
 
 This specification gathers the requirements from the five earlier Software Requirements Specifications (Fall 2020 to Fall 2026), the 2021 FAQ and the client's user-story notes into the course's standard SRS format. It renumbers every requirement (REQ-001 onwards); section 8 is a concordance showing where each one came from, and where each numbered item of the old documents went.
 
-BEWARE: every requirement here has the status Draft. The old documents do not record what the client agreed or what has been tested, so each requirement needs checking with the client and against the site before it moves on. Passages in square brackets are open questions for the client.
+BEWARE: every requirement here starts in the Draft column of the requirements board. The old documents do not record what the client agreed or what has been tested, so each requirement needs checking with the client and against the site before it moves on. Passages in square brackets are open questions for the client.
 
 ## 1. Introduction
 
@@ -85,52 +85,50 @@ The application continues a system first built by the capstone classes of Fall 2
 
 ## 3. Requirements Index
 
-Every requirement in sections 4 and 5, with its current status. Keep this table in step with the requirements themselves.
+Every requirement in sections 4 and 5, with its card on the requirements board. This document does not say how far a requirement has got; its card does ([17 Use the requirements board](../../docs/17-use-the-requirements-board.md)). Keep this table in step with the requirements themselves.
 
-| ID | Title | Status |
+| ID | Title | Card |
 |---|---|---|
-| REQ-001 | Sign in with a username and password | Draft |
-| REQ-002 | Try again after a failed sign-in | Draft |
-| REQ-003 | Create an account | Draft |
-| REQ-004 | Give an account the Student or Administrator type | Draft |
-| REQ-005 | Sign in with a College Google account | Draft |
-| REQ-006 | Reset a forgotten password | Draft |
-| REQ-007 | Help with signing in | Draft |
-| REQ-008 | Three account types with different permissions | Draft |
-| REQ-009 | Choose who can see a run | Draft |
-| REQ-010 | Index of runs | Draft |
-| REQ-011 | Search, sort and filter runs | Draft |
-| REQ-012 | Upload a run | Draft |
-| REQ-013 | Describe a run in up to 2,000 characters | Draft |
-| REQ-014 | Edit a run's details | Draft |
-| REQ-015 | Delete a run | Draft |
-| REQ-016 | Download a run's data | Draft |
-| REQ-017 | Graph of a single run | Draft |
-| REQ-018 | Show the voltage | Draft |
-| REQ-019 | Show data over time | Draft |
-| REQ-020 | Show temperature as a third axis | Draft |
-| REQ-021 | Compare several runs on one graph | Draft |
-| REQ-022 | Choose what a comparison shows | Draft |
-| REQ-023 | Choose line colours | Draft |
-| REQ-024 | Inspect points and zoom | Draft |
-| REQ-025 | Add and subtract runs | Draft |
-| REQ-026 | Help page | Draft |
-| REQ-027 | About page | Draft |
-| REQ-028 | Works in current browsers with nothing to install | Draft |
-| REQ-029 | Quick response | Draft |
-| REQ-030 | Simple interface | Draft |
-| REQ-031 | Usable by touch as well as mouse and keyboard | Draft |
-| REQ-032 | Signed in on several devices at once | Draft |
-| REQ-033 | Safe settings by default | Draft |
-| REQ-034 | Meets WCAG 2.1 at level AA | Draft |
+| REQ-001 | Sign in with a username and password | #109 |
+| REQ-002 | Try again after a failed sign-in | #110 |
+| REQ-003 | Create an account | #111 |
+| REQ-004 | Give an account the Student or Administrator type | #112 |
+| REQ-005 | Sign in with a College Google account | #113 |
+| REQ-006 | Reset a forgotten password | #114 |
+| REQ-007 | Help with signing in | #115 |
+| REQ-008 | Three account types with different permissions | #116 |
+| REQ-009 | Choose who can see a run | #117 |
+| REQ-010 | Index of runs | #118 |
+| REQ-011 | Search, sort and filter runs | #119 |
+| REQ-012 | Upload a run | #120 |
+| REQ-013 | Describe a run in up to 2,000 characters | #121 |
+| REQ-014 | Edit a run's details | #122 |
+| REQ-015 | Delete a run | #123 |
+| REQ-016 | Download a run's data | #124 |
+| REQ-017 | Graph of a single run | #125 |
+| REQ-018 | Show the voltage | #126 |
+| REQ-019 | Show data over time | #127 |
+| REQ-020 | Show temperature as a third axis | #128 |
+| REQ-021 | Compare several runs on one graph | #129 |
+| REQ-022 | Choose what a comparison shows | #130 |
+| REQ-023 | Choose line colours | #131 |
+| REQ-024 | Inspect points and zoom | #132 |
+| REQ-025 | Add and subtract runs | #133 |
+| REQ-026 | Help page | #134 |
+| REQ-027 | About page | #135 |
+| REQ-028 | Works in current browsers with nothing to install | #140 |
+| REQ-029 | Quick response | #137 |
+| REQ-030 | Simple interface | #141 |
+| REQ-031 | Usable by touch as well as mouse and keyboard | #142 |
+| REQ-032 | Signed in on several devices at once | #139 |
+| REQ-033 | Safe settings by default | #136 |
+| REQ-034 | Meets WCAG 2.1 at level AA | #138 |
 
 ## 4. Functional Requirements
 
 ### 4.1 Accounts and signing in
 
 #### REQ-001: Sign in with a username and password
-
-**Status:** Draft
 
 **Statement:** A visitor with an account can sign in from a sign-in page.
 
@@ -145,13 +143,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.1, 2.1.1.2; section 5 of the same document.
 
-**Issues:** #74 (D-4.3).
+**Issues:** Card #109. Built by: #74 (D-4.3).
 
 **Tests:** `Tests/Accounts/test_req_001_sign_in.py`; browser tests in `Tests/Browser/test_browser_journeys.py`.
 
 #### REQ-002: Try again after a failed sign-in
-
-**Status:** Draft
 
 **Statement:** A visitor whose sign-in fails can try again, up to a limit.
 
@@ -164,13 +160,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.1.3.
 
-**Issues:** None yet.
+**Issues:** Card #110. None yet to build it.
 
 **Tests:** `Tests/Accounts/test_req_002_try_again_after_a_failed_sign_in.py`.
 
 #### REQ-003: Create an account
-
-**Status:** Draft
 
 **Statement:** A visitor can create an account from an account creation page.
 
@@ -186,13 +180,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.1.1, 2.2.1, 2.2.2, 2.2.4; FAQ, March 22, 2021.
 
-**Issues:** None yet.
+**Issues:** Card #111. None yet to build it.
 
 **Tests:** `Tests/Accounts/test_req_003_create_an_account.py`.
 
 #### REQ-004: Give an account the Student or Administrator type
-
-**Status:** Draft
 
 **Statement:** An administrator can give an account the Student or Administrator type.
 
@@ -206,13 +198,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.2.3; FAQ, March 22, 2021.
 
-**Issues:** None yet.
+**Issues:** Card #112. None yet to build it.
 
 **Tests:** `Tests/Accounts/test_req_004_give_an_account_a_type.py`.
 
 #### REQ-005: Sign in with a College Google account
-
-**Status:** Draft
 
 **Statement:** A user with a St. Mary's College Google account can sign in with it instead of a password.
 
@@ -227,13 +217,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** FAQ, March 22, 2021; the site's About page.
 
-**Issues:** None yet.
+**Issues:** Card #113. None yet to build it.
 
 **Tests:** `Tests/Accounts/test_req_005_sign_in_with_google.py`; manual checks M-005-2, M-005-3 in `Tests/manual-checks.md`.
 
 #### REQ-006: Reset a forgotten password
-
-**Status:** Draft
 
 **Statement:** A user who has forgotten their password can set a new one through a link sent to their email address.
 
@@ -248,13 +236,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.1.4, 2.3.1, 2.3.2, 2.3.3; section 5 of the same document.
 
-**Issues:** None yet.
+**Issues:** Card #114. None yet to build it.
 
 **Tests:** `Tests/Accounts/test_req_006_reset_a_forgotten_password.py`; manual check M-006-2 in `Tests/manual-checks.md`.
 
 #### REQ-007: Help with signing in
-
-**Status:** Draft
 
 **Statement:** A visitor can open help about signing in from the sign-in page.
 
@@ -267,13 +253,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.1.5.
 
-**Issues:** #81 (D-6.1).
+**Issues:** Card #115. Built by: #81 (D-6.1).
 
 **Tests:** `Tests/Accounts/test_req_007_help_with_signing_in.py`.
 
 #### REQ-008: Three account types with different permissions
-
-**Status:** Draft
 
 **Statement:** The system gives each account one of three types (Public, Student or Administrator), and the type decides what its user may do.
 
@@ -291,13 +275,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.5.2, 2.8.1, 2.8.1.1, 2.8.1.2, 2.8.1.3; section 1.5 of the same document; FAQ, March 22, 2021; criterion 7 found by test, December 2026.
 
-**Issues:** #60 (D-1.2), #92 (tests for D-1.2).
+**Issues:** Card #116. Built by: #60 (D-1.2), #92 (tests for D-1.2).
 
 **Tests:** `Tests/Accounts/test_req_008_three_account_types.py`.
 
 #### REQ-009: Choose who can see a run
-
-**Status:** Draft
 
 **Statement:** The person uploading a run chooses whether it is visible to the public, to students only, or to administrators only.
 
@@ -311,15 +293,13 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.5.2; FAQ, March 22, 2021.
 
-**Issues:** #64 (D-2.1), #66 (D-2.3), #94 (tests for D-2.3).
+**Issues:** Card #117. Built by: #64 (D-2.1), #66 (D-2.3), #94 (tests for D-2.3).
 
 **Tests:** `Tests/Accounts/test_req_009_choose_who_can_see_a_run.py`; manual check M-009-2 in `Tests/manual-checks.md`.
 
 ### 4.2 Runs: uploading, finding and downloading
 
 #### REQ-010: Index of runs
-
-**Status:** Draft
 
 **Statement:** A user can see a table of the runs they are allowed to see, and open or select runs from it.
 
@@ -335,13 +315,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.5.1; criterion 5 found by test, December 2026.
 
-**Issues:** #73 (D-4.2).
+**Issues:** Card #118. Built by: #73 (D-4.2).
 
 **Tests:** `Tests/Runs/test_req_010_index_of_runs.py`; browser tests in `Tests/Browser/test_browser_index.py`.
 
 #### REQ-011: Search, sort and filter runs
-
-**Status:** Draft
 
 **Statement:** A user can search the index, and sort and filter it.
 
@@ -355,13 +333,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.5.3; client user-story notes (undated), questions 13 to 15.
 
-**Issues:** #72 (D-4.1), #73 (D-4.2).
+**Issues:** Card #119. Built by: #72 (D-4.1), #73 (D-4.2).
 
 **Tests:** `Tests/Runs/test_req_011_search_sort_and_filter_runs.py`; browser tests in `Tests/Browser/test_browser_index.py`.
 
 #### REQ-012: Upload a run
-
-**Status:** Draft
 
 **Statement:** A Student or Administrator can upload a data file from the spectrometer as a new run.
 
@@ -380,13 +356,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.6.1, 2.9.1; FAQ, March 22, 2021; client user-story notes (undated); criteria 7 and 8 found by test, December 2026.
 
-**Issues:** #65 (D-2.2), #93 (tests for D-2.2), #69 (D-3.1), #96 (tests for D-3.1), #70 (D-3.2), #97 (tests for D-3.2).
+**Issues:** Card #120. Built by: #65 (D-2.2), #93 (tests for D-2.2), #69 (D-3.1), #96 (tests for D-3.1), #70 (D-3.2), #97 (tests for D-3.2).
 
 **Tests:** `Tests/Runs/test_req_012_upload_a_run.py`; browser tests in `Tests/Browser/test_browser_index.py`, `Tests/Browser/test_browser_journeys.py`.
 
 #### REQ-013: Describe a run in up to 2,000 characters
-
-**Status:** Draft
 
 **Statement:** The person uploading a run can describe it in a text box that holds up to 2,000 characters.
 
@@ -399,13 +373,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.6.3.
 
-**Issues:** None yet.
+**Issues:** Card #121. None yet to build it.
 
 **Tests:** `Tests/Runs/test_req_013_describe_a_run.py`.
 
 #### REQ-014: Edit a run's details
-
-**Status:** Draft
 
 **Statement:** An administrator can correct a run's title, description and visibility after it has been uploaded.
 
@@ -419,13 +391,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.6.2; FAQ, March 22, 2021.
 
-**Issues:** None yet.
+**Issues:** Card #122. None yet to build it.
 
 **Tests:** `Tests/Runs/test_req_014_edit_a_runs_details.py`.
 
 #### REQ-015: Delete a run
-
-**Status:** Draft
 
 **Statement:** An administrator can delete a run.
 
@@ -440,13 +410,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** section 1.5 of the same document; the site's About page; criterion 4 found by test, December 2026.
 
-**Issues:** #67 (D-2.4), #95 (tests for D-2.4).
+**Issues:** Card #123. Built by: #67 (D-2.4), #95 (tests for D-2.4).
 
 **Tests:** `Tests/Runs/test_req_015_delete_a_run.py`; browser tests in `Tests/Browser/test_browser_run_page.py`.
 
 #### REQ-016: Download a run's data
-
-**Status:** Draft
 
 **Statement:** A user can download the data of any run they are allowed to see.
 
@@ -460,15 +428,13 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.9.2; client user-story notes (undated), questions 1 and 11; FAQ, March 22, 2021.
 
-**Issues:** None yet.
+**Issues:** Card #124. None yet to build it.
 
 **Tests:** `Tests/Runs/test_req_016_download_a_runs_data.py`; manual check M-016-2 in `Tests/manual-checks.md`.
 
 ### 4.3 Graphs
 
 #### REQ-017: Graph of a single run
-
-**Status:** Draft
 
 **Statement:** A user can see a run's data as a graph on the run's page.
 
@@ -483,13 +449,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.10.1.2, 2.10.2; client user-story notes (undated).
 
-**Issues:** None yet.
+**Issues:** Card #125. None yet to build it.
 
 **Tests:** `Tests/Graphs/test_req_017_graph_of_a_single_run.py`; browser tests in `Tests/Browser/test_browser_journeys.py`, `Tests/Browser/test_browser_run_page.py`.
 
 #### REQ-018: Show the voltage
-
-**Status:** Draft
 
 **Statement:** The graph of a run can show the detector voltage recorded with it.
 
@@ -503,13 +467,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.10.2.1; client user-story notes (undated), question 8.
 
-**Issues:** #76 (D-5.1).
+**Issues:** Card #126. Built by: #76 (D-5.1).
 
 **Tests:** `Tests/Graphs/test_req_018_show_the_voltage.py`; browser tests in `Tests/Browser/test_browser_run_page.py`.
 
 #### REQ-019: Show data over time
-
-**Status:** Draft
 
 **Statement:** The graph of a run measured over time can use time as an axis.
 
@@ -521,13 +483,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.10.2.2; client user-story notes (undated).
 
-**Issues:** #79 (D-5.4).
+**Issues:** Card #127. Built by: #79 (D-5.4).
 
 **Tests:** `Tests/Graphs/test_req_019_show_data_over_time.py`.
 
 #### REQ-020: Show temperature as a third axis
-
-**Status:** Draft
 
 **Statement:** The graph of a run measured at several temperatures can show temperature as a third axis.
 
@@ -541,13 +501,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.10.1.3; client user-story notes (undated), question 8.
 
-**Issues:** #78 (D-5.3).
+**Issues:** Card #128. Built by: #78 (D-5.3).
 
 **Tests:** `Tests/Graphs/test_req_020_temperature_as_a_third_axis.py`.
 
 #### REQ-021: Compare several runs on one graph
-
-**Status:** Draft
 
 **Statement:** A user can select several runs and see them drawn together on one graph.
 
@@ -562,13 +520,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.10.1, 2.10.2.3; FAQ, March 22, 2021; client user-story notes (undated), questions 2, 3 and 10.
 
-**Issues:** #64 (D-2.1), #77 (D-5.2).
+**Issues:** Card #129. Built by: #64 (D-2.1), #77 (D-5.2).
 
 **Tests:** `Tests/Graphs/test_req_021_compare_several_runs.py`; browser tests in `Tests/Browser/test_browser_comparison.py`, `Tests/Browser/test_browser_index.py`.
 
 #### REQ-022: Choose what a comparison shows
-
-**Status:** Draft
 
 **Statement:** A user comparing runs can choose which quantity is graphed and which runs are shown.
 
@@ -582,13 +538,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.10.1.1; FAQ, March 22, 2021; client user-story notes (undated), question 5.
 
-**Issues:** None yet.
+**Issues:** Card #130. None yet to build it.
 
 **Tests:** `Tests/Graphs/test_req_022_choose_what_a_comparison_shows.py`; browser tests in `Tests/Browser/test_browser_comparison.py`.
 
 #### REQ-023: Choose line colours
-
-**Status:** Draft
 
 **Statement:** A user comparing runs can choose the colour of each run's line.
 
@@ -602,13 +556,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** FAQ, March 22, 2021; client user-story notes (undated).
 
-**Issues:** None yet.
+**Issues:** Card #131. None yet to build it.
 
 **Tests:** `Tests/Graphs/test_req_023_choose_line_colours.py`; manual check M-023-2 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_comparison.py`.
 
 #### REQ-024: Inspect points and zoom
-
-**Status:** Draft
 
 **Statement:** A user can zoom in on part of a graph and read the values at a point.
 
@@ -622,13 +574,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** client user-story notes (undated), question 12.
 
-**Issues:** None yet.
+**Issues:** Card #132. None yet to build it.
 
 **Tests:** `Tests/Graphs/test_req_024_inspect_points_and_zoom.py`; manual check M-024-3 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_run_page.py`.
 
 #### REQ-025: Add and subtract runs
-
-**Status:** Draft
 
 **Statement:** A user can make a new line on a graph by adding one run's data to another's, or subtracting it.
 
@@ -640,15 +590,13 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** client user-story notes (undated), question 12.
 
-**Issues:** #79 (D-5.4).
+**Issues:** Card #133. Built by: #79 (D-5.4).
 
 **Tests:** `Tests/Graphs/test_req_025_add_and_subtract_runs.py`.
 
 ### 4.4 Help and information
 
 #### REQ-026: Help page
-
-**Status:** Draft
 
 **Statement:** A user can open a help page that explains how to use the database.
 
@@ -661,13 +609,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.4.1, 2.4.2.
 
-**Issues:** #81 (D-6.1).
+**Issues:** Card #134. Built by: #81 (D-6.1).
 
 **Tests:** `Tests/HelpAndInformation/test_req_026_help_page.py`.
 
 #### REQ-027: About page
-
-**Status:** Draft
 
 **Statement:** A user can open an About page that says what the system is, whose it is and how its parts fit together.
 
@@ -680,7 +626,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.7.1.
 
-**Issues:** None yet.
+**Issues:** Card #135. None yet to build it.
 
 **Tests:** `Tests/HelpAndInformation/test_req_027_about_page.py`.
 
@@ -691,8 +637,6 @@ Requirements about how well the software works rather than what it does, in the 
 ### 5.1 Security
 
 #### REQ-033: Safe settings by default
-
-**Status:** Draft
 
 **Statement:** The site runs with settings that are safe for public use unless a developer deliberately chooses otherwise.
 
@@ -706,15 +650,13 @@ Requirements about how well the software works rather than what it does, in the 
 
 **Source:** Reading of the site's settings, December 2026. No earlier document asks for it.
 
-**Issues:** #59 (D-1.1), #91 (tests for D-1.1), #105 (D-1.5), #106 (tests for D-1.5).
+**Issues:** Card #136. Built by: #59 (D-1.1), #91 (tests for D-1.1), #105 (D-1.5), #106 (tests for D-1.5).
 
 **Tests:** None yet; asked for in #91 and #106.
 
 ### 5.2 Performance
 
 #### REQ-029: Quick response
-
-**Status:** Draft
 
 **Statement:** The system responds quickly enough that using it does not interrupt the user's work.
 
@@ -726,15 +668,13 @@ Requirements about how well the software works rather than what it does, in the 
 
 **Source:** client user-story notes (undated), question 3; SRS Fall 2026, section 5.
 
-**Issues:** None yet.
+**Issues:** Card #137. None yet to build it.
 
 **Tests:** `Tests/NonFunctional/test_req_029_quick_response.py`.
 
 ### 5.3 Accessibility
 
 #### REQ-034: Meets WCAG 2.1 at level AA
-
-**Status:** Draft
 
 **Statement:** Every page meets the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA.
 
@@ -752,15 +692,13 @@ Requirements about how well the software works rather than what it does, in the 
 
 **Source:** WCAG 2.1; open issues 13, 32 and 45; an automatic check of every page, December 2026.
 
-**Issues:** #83 (D-7.1), #98 (tests for D-7.1), #84 (D-7.2), #85 (D-7.3), #87 (D-7.5), #99 (tests for D-7.5), #88 (D-7.6), #100 (tests for D-7.6), #89 (D-7.7).
+**Issues:** Card #138. Built by: #83 (D-7.1), #98 (tests for D-7.1), #84 (D-7.2), #85 (D-7.3), #87 (D-7.5), #99 (tests for D-7.5), #88 (D-7.6), #100 (tests for D-7.6), #89 (D-7.7).
 
 **Tests:** None yet; asked for in #98, #99, #100.
 
 ### 5.4 Reliability and availability
 
 #### REQ-032: Signed in on several devices at once
-
-**Status:** Draft
 
 **Statement:** A user can be signed in on more than one device at the same time.
 
@@ -772,15 +710,13 @@ Requirements about how well the software works rather than what it does, in the 
 
 **Source:** FAQ, March 22, 2021.
 
-**Issues:** None yet.
+**Issues:** Card #139. None yet to build it.
 
 **Tests:** `Tests/NonFunctional/test_req_032_signed_in_on_several_devices.py`.
 
 ### 5.5 Usability and compatibility
 
 #### REQ-028: Works in current browsers with nothing to install
-
-**Status:** Draft
 
 **Statement:** The system works in the current versions of Chrome, Firefox and Edge, with nothing for the user to install.
 
@@ -795,13 +731,11 @@ Requirements about how well the software works rather than what it does, in the 
 
 **Source:** SRS Fall 2026, sections 3.2 and 6; criterion 4 found by test, December 2026.
 
-**Issues:** #61 (D-1.3).
+**Issues:** Card #140. Built by: #61 (D-1.3).
 
 **Tests:** `Tests/NonFunctional/test_req_028_works_in_current_browsers.py`; manual checks M-028-1, M-028-2 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_script_errors.py`.
 
 #### REQ-030: Simple interface
-
-**Status:** Draft
 
 **Statement:** The interface stays simple while showing a useful amount of detail about the data.
 
@@ -813,13 +747,11 @@ Requirements about how well the software works rather than what it does, in the 
 
 **Source:** client user-story notes (undated), questions 3 and 9.
 
-**Issues:** None yet.
+**Issues:** Card #141. None yet to build it.
 
 **Tests:** `Tests/NonFunctional/test_req_030_simple_interface.py`.
 
 #### REQ-031: Usable by touch as well as mouse and keyboard
-
-**Status:** Draft
 
 **Statement:** Every function can be used with a touchscreen, and with a keyboard and pointing device.
 
@@ -832,7 +764,7 @@ Requirements about how well the software works rather than what it does, in the 
 
 **Source:** SRS Fall 2026, sections 3.1 and 4.
 
-**Issues:** #86 (D-7.4).
+**Issues:** Card #142. Built by: #86 (D-7.4).
 
 **Tests:** `Tests/NonFunctional/test_req_031_usable_by_touch.py`; manual check M-031-2 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_index.py`, `Tests/Browser/test_browser_layout.py`.
 

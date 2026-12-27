@@ -17,7 +17,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Secrets (keys and passwords) are never written in this file. They live in a file called
 # .env beside manage.py, which git ignores; .env.example lists the names it needs, and
-# docs/09a-set-up-your-env-file.md shows how to fill it in.
+# docs/11-set-up-your-env-file.md shows how to fill it in.
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 
@@ -29,7 +29,7 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "").strip()
 if not SECRET_KEY or SECRET_KEY == "your_django_secret_key_here":
     raise ImproperlyConfigured(
         "DJANGO_SECRET_KEY is not set. Copy cd_spec_viewer_web/.env.example to cd_spec_viewer_web/.env "
-        "and put a key of your own in it; docs/09a-set-up-your-env-file.md shows how."
+        "and put a key of your own in it; docs/11-set-up-your-env-file.md shows how."
     )
 
 # SECURITY WARNING: don't run with debug turned on in production!

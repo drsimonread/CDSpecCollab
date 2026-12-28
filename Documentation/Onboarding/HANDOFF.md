@@ -60,7 +60,7 @@
 
 ## 3. Getting running
    New and returning members of capstone should follow the guides posted in the docs folder, 
-     starting with docs/00-start-here.md in order to make sure they are fully set up and prepared
+     starting with Documentation/Onboarding/00-start-here.md in order to make sure they are fully set up and prepared
      to contribute to the project. There are 15 guides in the docs folder for students to reference. 
 
    How to run the app 

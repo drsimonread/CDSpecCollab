@@ -59,9 +59,9 @@
      
 
 ## 3. Getting running
-   New and returning members of capstone should follow the guides posted in the docs folder, 
+   New and returning members of capstone should follow the guides posted in the Documentation/Onboarding folder, 
      starting with Documentation/Onboarding/00-start-here.md in order to make sure they are fully set up and prepared
-     to contribute to the project. There are 15 guides in the docs folder for students to reference. 
+     to contribute to the project. There are 15 guides in the Documentation/Onboarding folder for students to reference. 
 
    How to run the app 
        start.sh in the repository root directory creates a python virtual environment with pyenv. 

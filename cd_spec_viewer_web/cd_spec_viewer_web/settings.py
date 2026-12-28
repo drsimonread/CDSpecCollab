@@ -275,9 +275,10 @@ LOGGING = {
 # ------------------------------------------------------------------------------
 ACCOUNT_ALLOW_REGISTRATION = True
 # https://django-allauth.readthedocs.io/en/latest/configuration.html
-ACCOUNT_AUTHENTICATION_METHOD = "username"
-# https://django-allauth.readthedocs.io/en/latest/configuration.html
-ACCOUNT_EMAIL_REQUIRED = True
+# a member signs in with a username or an email address, and a password: the same in Chesapeake Community Connect
+ACCOUNT_LOGIN_METHODS = {"username", "email"}
+# what the sign-up form asks for; a star marks what must be given
+ACCOUNT_SIGNUP_FIELDS = ["email*", "username*", "password1*", "password2*"]
 # https://django-allauth.readthedocs.io/en/latest/configuration.html
 ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 # https://django-allauth.readthedocs.io/en/latest/configuration.html
@@ -286,8 +287,6 @@ ACCOUNT_ADAPTER = "users.adapters.AccountAdapter"
 SOCIALACCOUNT_ADAPTER = "users.adapters.SocialAccountAdapter"
 
 SOCIALACCOUNT_AUTO_SIGNUP = True  # Automatically create a social account if an email matches
-ACCOUNT_AUTHENTICATION_METHOD = "email"  # Makes account authentication use email, confirmation email
-ACCOUNT_USERNAME_REQUIRED = True # When you sign up for an account, it requires you to make a username
 
 # https://docs.djangoproject.com/en/dev/ref/settings/#login-url
 # Where when logging in the user is directed to

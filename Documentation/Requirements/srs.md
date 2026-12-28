@@ -65,7 +65,7 @@ The application continues a system first built by the capstone classes of Fall 2
 ### 2.3 Operating environment
 
 - This version has not been released. Hosting is to be agreed with OIT; the meeting of Sept. 22, 2022 described two servers: a web server (nginx in front of Django) and a PostgreSQL database server.
-- Developers run the application on their own Google Cloud virtual machines, with Python, Django and MariaDB (the onboarding guides in `docs`).
+- Developers run the application on their own Google Cloud virtual machines, with Python, Django and MariaDB (the onboarding guides in `Documentation/Onboarding`).
 - Users need a computer or tablet with a current web browser (REQ-028) and an internet connection. The earlier SRS's hardware list (2 GB of memory, a 2 GHz processor, a 360p display) describes any such device and is not kept as requirements.
 - [Open question: the earlier SRS says "the system shall run on Windows 11, Version 22H2". The servers run Linux and users need only a browser; if this meant the lab computer beside the instrument, say so here.]
 
@@ -85,7 +85,7 @@ The application continues a system first built by the capstone classes of Fall 2
 
 ## 3. Requirements Index
 
-Every requirement in sections 4 and 5, with its card on the requirements board. This document does not say how far a requirement has got; its card does ([19 Use the requirements board](../../docs/19-use-the-requirements-board.md)). Keep this table in step with the requirements themselves.
+Every requirement in sections 4 and 5, with its card on the requirements board. This document does not say how far a requirement has got; its card does ([19 Use the requirements board](../Onboarding/19-use-the-requirements-board.md)). Keep this table in step with the requirements themselves.
 
 | ID | Title | Card |
 |---|---|---|

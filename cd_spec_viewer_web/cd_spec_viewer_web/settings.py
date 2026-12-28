@@ -127,16 +127,41 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # The database that django uses for the storage of all on site information
 # Specified database configuration and how the website should connect to it
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': os.getenv("POSTGRES_DB", "postgres"),
-        'USER': os.getenv("POSTGRES_USER", "postgres"),
-        'PASSWORD': os.getenv("POSTGRES_PASSWORD", ""), # from .env, never written here
-        'HOST': os.getenv("POSTGRES_HOST", "127.0.0.1"), # Means database is on same machine as the site
-        'PORT': os.getenv("POSTGRES_PORT", "5432"),
+# SITE_MODE (in .env) chooses the database, in the same way as in Chesapeake Community Connect:
+# "development" is a single file (SQLite), which needs no setting up; "production" is MariaDB,
+# which "bash setup.sh --mariadb" sets up, writing the MARIADB_ lines in .env
+SITE_MODE = os.getenv("SITE_MODE", "development")
+
+if SITE_MODE == "development":
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": os.getenv("SITE_SQLITE_DB") or os.path.join(BASE_DIR, "db.sqlite3"),
+        }
     }
-}
+elif SITE_MODE == "production":
+    required_db_vars = ("MARIADB_HOST", "MARIADB_NAME", "MARIADB_USER", "MARIADB_PASSWORD")
+    missing_db_vars = [name for name in required_db_vars if not os.getenv(name, "").strip()]
+    if missing_db_vars:
+        raise ImproperlyConfigured("Missing or empty MariaDB settings: " + ", ".join(missing_db_vars))
+
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "HOST": os.environ["MARIADB_HOST"],
+            "PORT": int(os.getenv("MARIADB_PORT", "3306")),
+            "NAME": os.environ["MARIADB_NAME"],
+            "USER": os.environ["MARIADB_USER"],
+            "PASSWORD": os.environ["MARIADB_PASSWORD"],  # from .env, never written here
+            "OPTIONS": {
+                "charset": "utf8mb4",
+                "connect_timeout": 5,
+                "init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
+            },
+        }
+    }
+else:
+    raise ImproperlyConfigured("SITE_MODE must be development or production")
 
 
 # AUTHENTICATION

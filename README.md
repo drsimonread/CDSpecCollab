@@ -18,6 +18,8 @@ There is [training documentation](Documentation/Onboarding/00-start-here.md) ava
 
 The [software development flow](Documentation/Onboarding/reference-software-development-flow.md) explains how the team works as a whole: issues, branches, merging, testing, releases and who does what.
 
+The [AI use statement](Documentation/Onboarding/reference-ai-use-statement.md) is the form you copy, fill in and hand in with any work for which the syllabus says AI is allowed and must be disclosed.
+
 # Links to Documentation
 [SDD](Documentation/Sorted%20Documentation%20(SP25)/FA26%20Documentation/2023%20402%20SDD.docx.md)
 

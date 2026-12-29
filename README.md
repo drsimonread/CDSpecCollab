@@ -16,6 +16,8 @@ The Circular Dichroism Spectrometer (CD Spec) project is a database that allows 
 
 There is [training documentation](Documentation/Onboarding/00-start-here.md) available for developers.
 
+The [software development flow](Documentation/Onboarding/reference-software-development-flow.md) explains how the team works as a whole: issues, branches, merging, testing, releases and who does what.
+
 # Links to Documentation
 [SDD](Documentation/Sorted%20Documentation%20(SP25)/FA26%20Documentation/2023%20402%20SDD.docx.md)
 

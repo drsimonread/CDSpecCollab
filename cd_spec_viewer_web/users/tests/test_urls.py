@@ -1,24 +1,24 @@
-import pytest
+"""Unit tests for the users app's addresses: each name gives its address, and
+each address leads back to the view with that name."""
+from django.test import TestCase
 from django.urls import resolve, reverse
 
-from cd_spec_viewer_web.users.models import User
-
-pytestmark = pytest.mark.django_db
+from users.tests.helpers import make_user
 
 
-def test_detail(user: User):
-    assert (
-        reverse("users:detail", kwargs={"username": user.username})
-        == f"/users/{user.username}/"
-    )
-    assert resolve(f"/users/{user.username}/").view_name == "users:detail"
+class UserUrlTests(TestCase):
 
+    def test_detail_address(self):
+        user = make_user()
+        address = "/users/" + user.username + "/"
 
-def test_update():
-    assert reverse("users:update") == "/users/~update/"
-    assert resolve("/users/~update/").view_name == "users:update"
+        self.assertEqual(reverse("users:detail", kwargs={"username": user.username}), address)
+        self.assertEqual(resolve(address).view_name, "users:detail")
 
+    def test_update_address(self):
+        self.assertEqual(reverse("users:update"), "/users/~update/")
+        self.assertEqual(resolve("/users/~update/").view_name, "users:update")
 
-def test_redirect():
-    assert reverse("users:redirect") == "/users/~redirect/"
-    assert resolve("/users/~redirect/").view_name == "users:redirect"
+    def test_redirect_address(self):
+        self.assertEqual(reverse("users:redirect"), "/users/~redirect/")
+        self.assertEqual(resolve("/users/~redirect/").view_name, "users:redirect")

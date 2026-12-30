@@ -1,9 +1,13 @@
-import pytest
+"""Unit tests for the users app's models."""
+from django.test import TestCase
 
-from cd_spec_viewer_web.users.models import User
-
-pytestmark = pytest.mark.django_db
+from users.tests.helpers import make_user
 
 
-def test_user_get_absolute_url(user: User):
-    assert user.get_absolute_url() == f"/users/{user.username}/"
+class UserModelTests(TestCase):
+    """What a User can tell us about itself."""
+
+    def test_absolute_url_is_the_users_detail_page(self):
+        user = make_user()
+
+        self.assertEqual(user.get_absolute_url(), "/users/" + user.username + "/")

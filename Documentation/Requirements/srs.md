@@ -74,7 +74,7 @@ The application continues a system first built by the capstone classes of Fall 2
 - Every page must meet WCAG 2.1 AA.
 - Hosting is OIT's to decide: it controls the servers, the site's certificate and what may be released.
 - The application is written in Python with Django. It keeps its data in a MariaDB database, the same database server as Chesapeake Community Connect, in development as on the finished site.
-- Keys and passwords are never kept in the repository (student guide 09a).
+- Keys and passwords are never kept in the repository (onboarding guides 11 and 14).
 
 ### 2.5 Assumptions and dependencies
 

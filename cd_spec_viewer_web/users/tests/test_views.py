@@ -1,79 +1,73 @@
-import pytest
+"""Unit tests for the users app's views.
+
+Each test builds a request by hand with RequestFactory and gives it to the
+view directly, so only the view's own code is tested: no middleware runs and
+no template is drawn.
+"""
+from django.conf import settings
 from django.contrib.auth.models import AnonymousUser
-from django.http.response import Http404
-from django.test import RequestFactory
+from django.http import Http404
+from django.shortcuts import resolve_url
+from django.test import RequestFactory, TestCase
 
-from cd_spec_viewer_web.users.models import User
-from cd_spec_viewer_web.users.tests.factories import UserFactory
-from cd_spec_viewer_web.users.views import (
-    UserRedirectView,
-    UserUpdateView,
-    user_detail_view,
-)
-
-pytestmark = pytest.mark.django_db
+from users.tests.helpers import make_user
+from users.views import UserRedirectView, UserUpdateView, user_detail_view
 
 
-class TestUserUpdateView:
-    """
-    TODO:
-        extracting view initialization code as class-scoped fixture
-        would be great if only pytest-django supported non-function-scoped
-        fixture db access -- this is a work-in-progress for now:
-        https://github.com/pytest-dev/pytest-django/pull/258
-    """
+class UserViewTestCase(TestCase):
+    """What every test of a users view starts with: a user and a request."""
 
-    def test_get_success_url(self, user: User, rf: RequestFactory):
-        view = UserUpdateView()
-        request = rf.get("/fake-url/")
-        request.user = user
-
-        view.request = request
-
-        assert view.get_success_url() == f"/users/{user.username}/"
-
-    def test_get_object(self, user: User, rf: RequestFactory):
-        view = UserUpdateView()
-        request = rf.get("/fake-url/")
-        request.user = user
-
-        view.request = request
-
-        assert view.get_object() == user
+    def setUp(self):
+        self.user = make_user()
+        self.request = RequestFactory().get("/fake-url/")
+        self.request.user = self.user
 
 
-class TestUserRedirectView:
-    def test_get_redirect_url(self, user: User, rf: RequestFactory):
+class UserUpdateViewTests(UserViewTestCase):
+    """The page where a signed-in user changes their own details."""
+
+    def setUp(self):
+        super().setUp()
+        self.view = UserUpdateView()
+        self.view.request = self.request
+
+    def test_success_address_is_the_users_detail_page(self):
+        self.assertEqual(self.view.get_success_url(), "/users/" + self.user.username + "/")
+
+    def test_object_edited_is_the_signed_in_user(self):
+        self.assertEqual(self.view.get_object(), self.user)
+
+
+class UserRedirectViewTests(UserViewTestCase):
+    """The address that sends a signed-in user to their own page."""
+
+    def test_redirects_to_the_users_detail_page(self):
         view = UserRedirectView()
-        request = rf.get("/fake-url")
-        request.user = user
+        view.request = self.request
 
-        view.request = request
-
-        assert view.get_redirect_url() == f"/users/{user.username}/"
+        self.assertEqual(view.get_redirect_url(), "/users/" + self.user.username + "/")
 
 
-class TestUserDetailView:
-    def test_authenticated(self, user: User, rf: RequestFactory):
-        request = rf.get("/fake-url/")
-        request.user = UserFactory()
+class UserDetailViewTests(UserViewTestCase):
+    """A user's page: shown to anyone signed in, and to nobody else."""
 
-        response = user_detail_view(request, username=user.username)
+    def test_signed_in_visitor_sees_the_page(self):
+        self.request.user = make_user("grace")
 
-        assert response.status_code == 200
+        response = user_detail_view(self.request, username=self.user.username)
 
-    def test_not_authenticated(self, user: User, rf: RequestFactory):
-        request = rf.get("/fake-url/")
-        request.user = AnonymousUser()
+        self.assertEqual(response.status_code, 200)
 
-        response = user_detail_view(request, username=user.username)
+    def test_visitor_not_signed_in_is_sent_to_sign_in(self):
+        self.request.user = AnonymousUser()
 
-        assert response.status_code == 302
-        assert response.url == "/accounts/login/?next=/fake-url/"
+        response = user_detail_view(self.request, username=self.user.username)
 
-    def test_case_sensitivity(self, rf: RequestFactory):
-        request = rf.get("/fake-url/")
-        request.user = UserFactory(username="UserName")
+        self.assertEqual(response.status_code, 302)
+        # LOGIN_URL in the settings is the name of the sign-in page, so it is
+        # turned into that page's address before the two are compared.
+        self.assertEqual(response.url, resolve_url(settings.LOGIN_URL) + "?next=/fake-url/")
 
-        with pytest.raises(Http404):
-            user_detail_view(request, username="username")
+    def test_unknown_username_is_not_found(self):
+        with self.assertRaises(Http404):
+            user_detail_view(self.request, username="nobody-of-this-name")

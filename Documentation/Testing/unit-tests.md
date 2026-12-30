@@ -16,10 +16,12 @@ It runs every unit test, prints one row for each app, and saves the same table i
 
 | Test file | Tests | Test classes | What its tests check |
 |---|---|---|---|
-| `cd_spec_viewer_web/users/tests/test_forms.py` | 1 | `TestUserCreationForm` | [what they check] |
-| `cd_spec_viewer_web/users/tests/test_models.py` | 1 |  | [what they check] |
-| `cd_spec_viewer_web/users/tests/test_urls.py` | 3 |  | [what they check] |
-| `cd_spec_viewer_web/users/tests/test_views.py` | 6 | `TestUserUpdateView`, `TestUserRedirectView`, `TestUserDetailView` | [what they check] |
+| `cd_spec_viewer_web/users/tests/test_forms.py` | 2 | `UserCreationFormTests` | The form that makes a user accepts a new username and refuses one already taken |
+| `cd_spec_viewer_web/users/tests/test_models.py` | 1 | `UserModelTests` | A user's own address is their detail page |
+| `cd_spec_viewer_web/users/tests/test_urls.py` | 3 | `UserUrlTests` | Each of the three user addresses has its name, and leads to the view of that name |
+| `cd_spec_viewer_web/users/tests/test_views.py` | 6 | `UserUpdateViewTests`, `UserRedirectViewTests`, `UserDetailViewTests` | A user edits only their own details; the redirect goes to their own page; a user's page needs a sign-in, and an unknown username is not found |
+
+`cd_spec_viewer_web/users/tests/helpers.py` holds what these tests share: a made-up username and password, and `make_user`.
 
 ## Coverage
 
@@ -29,16 +31,17 @@ It runs every unit test, prints one row for each app, and saves the same table i
 |---|---|---|---|---|
 | cd_spec_viewer_web | 90 | 93% | 4 | 50% |
 | cdspec | 239 | 39% | 74 | 0% |
-| users | 116 | 76% | 10 | 0% |
-| **All** | **445** | **60%** | **88** | **2%** |
+| users | 116 | 84% | 10 | 0% |
+| **All** | **445** | **62%** | **88** | **2%** |
 
-BEWARE: none of the unit test files loads at present, so no unit test ran in that run. The statements counted as run are the ones Python runs merely by loading the code (each `import`, `class` and `def` line), which is why almost no branch is counted. The figures will mean something once the tests load.
+BEWARE: only the `users` app has unit tests. The statements counted as run in `cdspec` and the project folder are the ones Python runs merely by loading the code (each `import`, `class` and `def` line), which is why almost no branch is counted there.
 
 Coverage is reported, not targeted: use it to find code nobody has tested, and never write a test only to raise the figure.
 
 ## What is not covered, and why
 
-- [Each part of the code with no unit tests, and the reason: it is only configuration, an acceptance test covers it, or nobody has got to it.]
+- `cdspec`, the app that holds the spectra and their data sets: it has no unit tests at all, because nobody has got to it. It is the largest untested part of the code.
+- [Each other part of the code with no unit tests, and the reason: it is only configuration, an acceptance test covers it, or nobody has got to it.]
 
 ## Rules we keep
 
@@ -55,10 +58,10 @@ From `bash Tests/run-unit-tests.sh`:
 
 | App | Tests | Passed | Failed | Error | Not yet built | Built early | Skipped |
 |---|---|---|---|---|---|---|---|
-| users | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
-| **All** | **4** | **0** | **0** | **4** | **0** | **0** | **0** |
+| users | 12 | 12 | 0 | 0 | 0 | 0 | 0 |
+| **All** | **12** | **12** | **0** | **0** | **0** | **0** | **0** |
 
-Result: `NOT OK`.
+Result: `OK`.
 
 ---
 

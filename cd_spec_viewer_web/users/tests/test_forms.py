@@ -1,40 +1,31 @@
-import pytest
+"""Unit tests for the users app's forms."""
+from django.test import TestCase
 
-from cd_spec_viewer_web.users.forms import UserCreationForm
-from cd_spec_viewer_web.users.tests.factories import UserFactory
-
-pytestmark = pytest.mark.django_db
+from users.forms import UserCreationForm
+from users.tests.helpers import TEST_PASSWORD, TEST_USERNAME
 
 
-class TestUserCreationForm:
-    def test_clean_username(self):
-        # A user with proto_user params does not exist yet.
-        proto_user = UserFactory.build()
+class UserCreationFormTests(TestCase):
+    """The form that makes a new user refuses a username already in use."""
 
-        form = UserCreationForm(
-            {
-                "username": proto_user.username,
-                "password1": proto_user._password,
-                "password2": proto_user._password,
-            }
-        )
+    def sign_up_form(self):
+        """Return the form filled in with the test username and password."""
+        return UserCreationForm({
+            "username": TEST_USERNAME,
+            "password1": TEST_PASSWORD,
+            "password2": TEST_PASSWORD,
+        })
 
-        assert form.is_valid()
-        assert form.clean_username() == proto_user.username
+    def test_new_username_is_accepted(self):
+        form = self.sign_up_form()
 
-        # Creating a user.
-        form.save()
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertEqual(form.clean_username(), TEST_USERNAME)
 
-        # The user with proto_user params already exists,
-        # hence cannot be created.
-        form = UserCreationForm(
-            {
-                "username": proto_user.username,
-                "password1": proto_user._password,
-                "password2": proto_user._password,
-            }
-        )
+    def test_username_already_taken_is_refused(self):
+        # The first form makes the user, so the second asks for a taken name.
+        self.sign_up_form().save()
+        form = self.sign_up_form()
 
-        assert not form.is_valid()
-        assert len(form.errors) == 1
-        assert "username" in form.errors
+        self.assertFalse(form.is_valid())
+        self.assertEqual(list(form.errors), ["username"])

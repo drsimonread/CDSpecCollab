@@ -14,13 +14,19 @@ The Circular Dichroism Spectrometer (CD Spec) project is a database that allows 
 
 # Training Documentation.
 
-There is [training documentation](docs/00-start-here.md) available for developers.
+There is [training documentation](Documentation/Onboarding/00-start-here.md) available for developers.
+
+The [software development flow](Documentation/Onboarding/reference-software-development-flow.md) explains how the team works as a whole: issues, branches, merging, testing, releases and who does what.
+
+The [AI use statement](Documentation/Onboarding/reference-ai-use-statement.md) is the form you copy, fill in and hand in with any work for which the syllabus says AI is allowed and must be disclosed.
 
 # Links to Documentation
-[SDD](https://github.com/drsimonread/COSC4012020/blob/master/Documentation/Sorted%20Documentation%20(SP25)/Finished%20Documents/2023%20402%20SDD.docx.md)
+[SDD](Documentation/Sorted%20Documentation%20(SP25)/FA26%20Documentation/2023%20402%20SDD.docx.md)
 
-[SRS](https://github.com/drsimonread/COSC4012020/blob/master/Documentation/Sorted%20Documentation%20(SP25)/Finished%20Documents/2023%20402%20SRS.docx.md)
+[SRS](Documentation/Sorted%20Documentation%20(SP25)/FA26%20Documentation/2023%20402%20SRS.docx.md)
 
-[STP](https://github.com/drsimonread/COSC4012020/blob/master/Documentation/Sorted%20Documentation%20(SP25)/Finished%20Documents/2023%20402%20STP.docx.md)
+[STP](Documentation/Sorted%20Documentation%20(SP25)/FA26%20Documentation/2023%20402%20STP.docx.md)
 
-[Traceability Matrix](https://github.com/drsimonread/COSC4012020/blob/master/Documentation/Sorted%20Documentation%20(SP25)/Finished%20Documents/2023%20403%20Traceability%20Matrix.docx.md)
+# Training Documentation.
+
+There is [training documentation](Documentation/Onboarding/00-start-here.md) available for developers.

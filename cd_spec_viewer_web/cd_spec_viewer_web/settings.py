@@ -6,18 +6,31 @@ The parts of this file that need updating will be marked
 with (UPDATE ON RELEASE)
 """
 import os
-from pathlib import Path
+from datetime import timedelta
+
+from django.core.exceptions import ImproperlyConfigured
+from dotenv import load_dotenv
 
 # Paths used for file navigation by the program, setting the base directory
 # and then the program will navigate from there automatiocally
-BASE_DIR = str(Path(__file__).resolve().parent.parent)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Secrets (keys and passwords) are never written in this file. They live in a file called
+# .env beside manage.py, which git ignores; .env.example lists the names it needs, and
+# Documentation/Onboarding/11-set-up-your-env-file.md shows how to fill it in.
+load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 
 # SECURITY WARNING: keep the secret key used in production secret!
 # Key used to pair with google and allows for google authentication
 # Sign in with google (needs to be changed to special email when released)
 # (UPDATE ON RELEASE)
-SECRET_KEY = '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'
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "").strip()
+if not SECRET_KEY or SECRET_KEY == "your_django_secret_key_here":
+    raise ImproperlyConfigured(
+        "DJANGO_SECRET_KEY is not set. Copy cd_spec_viewer_web/.env.example to cd_spec_viewer_web/.env "
+        "and put a key of your own in it; Documentation/Onboarding/11-set-up-your-env-file.md shows how."
+    )
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # When you go to a page with an error, when enabled this displays
@@ -42,6 +55,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django.forms',
+    'axes',
     "crispy_forms",
     "crispy_bootstrap4",
 
@@ -74,6 +88,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "axes.middleware.AxesMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.common.BrokenLinkEmailsMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
@@ -87,7 +102,7 @@ ROOT_URLCONF = 'cd_spec_viewer_web.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [os.path.join(BASE_DIR, 'templates')],
+        'DIRS': [BASE_DIR + '/templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             "context_processors": [
@@ -112,14 +127,27 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # The database that django uses for the storage of all on site information
 # Specified database configuration and how the website should connect to it
+# MariaDB, in development as on the finished site (and as in Chesapeake Community Connect), so that
+# the two cannot differ. "bash setup.sh" makes the database and writes the MARIADB_ lines in .env.
+required_db_vars = ("MARIADB_HOST", "MARIADB_NAME", "MARIADB_USER", "MARIADB_PASSWORD")
+missing_db_vars = [name for name in required_db_vars if not os.getenv(name, "").strip()]
+if missing_db_vars:
+    raise ImproperlyConfigured("Missing or empty MariaDB settings: " + ", ".join(missing_db_vars)
+                               + '. Run "bash setup.sh", which sets the database up and writes them in .env.')
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': 'postgres',
-        'USER': 'postgres',
-        'PASSWORD': 'PASS',
-        'HOST': '127.0.0.1', # Means database is on same machine as the site
-        'PORT': '5432',
+    "default": {
+        "ENGINE": "django.db.backends.mysql",
+        "HOST": os.environ["MARIADB_HOST"],
+        "PORT": int(os.getenv("MARIADB_PORT", "3306")),
+        "NAME": os.environ["MARIADB_NAME"],
+        "USER": os.environ["MARIADB_USER"],
+        "PASSWORD": os.environ["MARIADB_PASSWORD"],  # from .env, never written here
+        "OPTIONS": {
+            "charset": "utf8mb4",
+            "connect_timeout": 5,
+            "init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
+        },
     }
 }
 
@@ -129,6 +157,7 @@ DATABASES = {
 # https://docs.djangoproject.com/en/dev/ref/settings/#authentication-backends
 # How the website does account authentication
 AUTHENTICATION_BACKENDS = [
+    "axes.backends.AxesStandaloneBackend",
     "django.contrib.auth.backends.ModelBackend",
     "allauth.account.auth_backends.AuthenticationBackend",
 ]
@@ -137,7 +166,7 @@ AUTHENTICATION_BACKENDS = [
 AUTH_USER_MODEL = "users.User"
 
 # The site ID the site these settings apply to in the django admin
-SITE_ID = 4 # (UPDATE ON RELEASE), likely needs changed to 3
+SITE_ID = 4 # (UPDATE ON RELEASE)
 
 # PASSWORDS
 # ------------------------------------------------------------------------------
@@ -200,20 +229,17 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 
 # EMAIL
 # ------------------------------------------------------------------------------
-# The below line sends emails to the console rather than the intended recipient,
-# use for testing purposes
-# EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-
-# Sends confirmation emails using the gmail smtp backend. 
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST = "smtp.gmail.com"
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = "bedinger@smcm.edu" # What email sends the confirmation email (UPDATE ON RELEASE)
-EMAIL_HOST_PASSWORD = "pnnvmfrufmpbwcxh" # Needs to be gotten from host user email (UPDATE ON RELEASE)
-# Do NOT use your email password, get an email app password from google security
-# https://itsupport.umd.edu/itsupport?id=kb_article_view&sysparm_article=KB0015112
-DEFAULT_FROM_EMAIL = "CD Spec Viewer Web <noreply@example.com>" # Email address the
+# With no email settings in .env, emails are printed in the runserver terminal instead of being
+# sent, so the site works on a development VM with no email account at all. The project's Google
+# account is federated (it has no password), so it cannot be used with the settings below; they
+# are for a mail service that takes a user name and password.
+EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
+EMAIL_HOST = os.getenv("EMAIL_HOST", "localhost")
+EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
+EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "true").lower() == "true"
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "") # The user name for the mail service
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "") # Its password; only ever in .env
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "CD Spec Viewer Web <noreply@example.com>") # Email address the
 # confirmation email appears as to the user
 EMAIL_TIMEOUT = 5 # If an email takes more that 5 seconds to send to the user, show error
 SERVER_EMAIL = DEFAULT_FROM_EMAIL # Email that django uses for sending issues to admins
@@ -223,7 +249,12 @@ EMAIL_SUBJECT_PREFIX = "[CD Spec Viewer Web]" # django uses this as an email hea
 # ADMIN
 # ------------------------------------------------------------------------------
 # Django Admin URL.
-ADMIN_URL = "admin/"
+ADMIN_URL = "cdspec_divine_administrator"
+
+#Axes limits failed sign in attempts on admin portal 
+AXES_FAILURE_LIMIT = 5
+AXES_COOLOFF_TIME = timedelta(minutes=30)
+AXES_ONLY_ADMIN_SITE = True
 # When there is an error on the deployed site, they are sent to the below email 
 ADMINS = [("""COSC420 SMCM""", "sread@smcm.edu")]
 # https://docs.djangoproject.com/en/dev/ref/settings/#managers
@@ -257,9 +288,10 @@ LOGGING = {
 # ------------------------------------------------------------------------------
 ACCOUNT_ALLOW_REGISTRATION = True
 # https://django-allauth.readthedocs.io/en/latest/configuration.html
-ACCOUNT_AUTHENTICATION_METHOD = "username"
-# https://django-allauth.readthedocs.io/en/latest/configuration.html
-ACCOUNT_EMAIL_REQUIRED = True
+# a member signs in with a username or an email address, and a password: the same in Chesapeake Community Connect
+ACCOUNT_LOGIN_METHODS = {"username", "email"}
+# what the sign-up form asks for; a star marks what must be given
+ACCOUNT_SIGNUP_FIELDS = ["email*", "username*", "password1*", "password2*"]
 # https://django-allauth.readthedocs.io/en/latest/configuration.html
 ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 # https://django-allauth.readthedocs.io/en/latest/configuration.html
@@ -268,8 +300,6 @@ ACCOUNT_ADAPTER = "users.adapters.AccountAdapter"
 SOCIALACCOUNT_ADAPTER = "users.adapters.SocialAccountAdapter"
 
 SOCIALACCOUNT_AUTO_SIGNUP = True  # Automatically create a social account if an email matches
-ACCOUNT_AUTHENTICATION_METHOD = "email"  # Makes account authentication use email, confirmation email
-ACCOUNT_USERNAME_REQUIRED = True # When you sign up for an account, it requires you to make a username
 
 # https://docs.djangoproject.com/en/dev/ref/settings/#login-url
 # Where when logging in the user is directed to
@@ -297,7 +327,8 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/1.11/howto/static-files/
 
-STATIC_URL = os.path.join(BASE_DIR, "static/")
-STATIC_ROOT = os.path.join(BASE_DIR, "static/")
+STATIC_URL = "/static/"
+STATICFILES_DIRS = [os.path.join(BASE_DIR, "static")]
+STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 
 MEDIA_URL = '/media/'

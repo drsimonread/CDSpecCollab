@@ -1,70 +1,142 @@
-{% extends "base.html" %}
-{% load static %}
-
-{% block title %}CD Spectroscopy Data{% endblock %}
+{% extends 'base.html' %}
 
 {% block content %}
-<div class="container mt-4">
-
-    <h2 class="mb-4">CD Spectroscopy Datasets</h2>
-
-    <!-- Toolbar -->
-<div class="d-flex justify-content-between align-items-center mb-3">
-
-  <div>
-    <button type="button" class="btn btn-outline-secondary me-2">
-      Upload
-    </button>
-
-    <button type="button" class="btn btn-outline-secondary">
-      Multi-Graph
-    </button>
-  </div>
-
-  <div class="d-flex align-items-center">
-    <label class="me-2 mb-0">Search:</label>
-    <input type="text" class="form-control" style="width: 220px;">
-  </div>
-
-</div>
-
-    <table class="table table-bordered table-hover align-middle">
-        <thead class="table-light">
-            <tr>
-                <th scope="col">Molecule Name</th>
-                <th scope="col">Run by</th>
-                <th scope="col">Uploaded<br>By</th>
-                <th scope="col">Date</th>
-                <th scope="col">Data<br>Points</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            {% for run in latest_runs %}
-            <tr>
-                <td>
-                    <a href="{% url 'cdspec:detail' run.id %}">
-                        {{ run.run_title }}
-                    </a>
-                </td>
-
-                <td>{{ run.run_user }}</td>
-
-                <td>{{ run.upload_user }}</td>
-
-                <td>{{ run.run_date|date:"M d, Y" }}</td>
-
-                <td>{{ run.data_points }}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-
-    {% if latest_runs|length == 0 %}
-        <div class="alert alert-warning mt-3">
-            No CD spectroscopy datasets available.
-        </div>
-    {% endif %}
-
-</div>
+	<table id="table-view" class="table run-table" />
 {% endblock %}
+
+{% block extra_js %}
+	<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/bs4/jq-3.3.1/dt-1.10.22/datatables.min.css"/>
+	<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.6.4/css/buttons.dataTables.min.css"/>
+	
+	<script type="text/javascript" src="https://cdn.datatables.net/v/bs4/jq-3.3.1/dt-1.10.22/datatables.min.js"></script>
+	<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.4/js/dataTables.buttons.min.js"></script>
+	
+	<script>
+	$(document).ready(function() {
+		// Keep selections across server-side table redraws.
+    	var selected = [];
+
+		var dt_table = $('#table-view').DataTable({
+						<!-- could not get url reverse matching to work -->
+			ajax: '/cdspec/spec_run_data/{{username|safe}}',
+			order: [[ 2, "desc" ]],
+			// Restore checkbox state when DataTables redraws each row.
+			"rowCallback": function( row, data ) {
+				$('input.multigraph-select', row).prop(
+					'checked',
+					$.inArray(String(data.pk), selected) !== -1
+				);
+			},
+			columns: [
+				{
+					data: 'pk',
+					visible: false
+				},
+				{
+					// Use a checkbox rather than selecting the entire row.
+					data: null,
+					orderable: false,
+					searchable: false,
+					render: function(data, type, row) {
+						return '<input type="checkbox" class="multigraph-select" value="' +
+							row.pk + '" aria-label="Select run ' + row.pk +
+							' for multi-graph" aria-keyshortcuts="Enter Space">';
+					}
+				},
+				{
+					title: 'Molecule Name',
+					data: 'run_title',
+					render: function (data, type, row) {
+						return '<a href="/cdspec/' + row.pk + '">' + row.run_title + '</a>';
+					}					
+				},
+				{
+					title: 'Run by',
+					data: 'run_user'
+				},
+                                {
+                                        title: 'Uploaded By',
+                                        data: 'upload_user_string',
+                                        render: function(data) {
+                                                if (!data) {
+                                                        return '';
+                                                }
+                                                return '<a href="/cdspec/uploadedby=' + encodeURIComponent(data) + '">' + data + '</a>';
+                                        }
+                                },
+				{
+					title: 'Date',
+					data: 'upload_date',
+					render: function (data) {
+						let date = new Date(data);
+						return date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
+					}
+				},
+				{
+					title: "Data Points",
+					data: 'data_points'
+				}
+				
+				{% comment %} {
+					title: 'Upload User waiting dbchange',
+					data: 'run_user'
+				},
+				{
+					title: 'Spectrometer',
+					data: 'protein_concentration'
+				}, {% endcomment %}
+			],
+			rowId: 'pk',
+			searching: true,
+			processing: true,
+			serverSide: true,
+			dom : 'Bfrtip',
+			buttons : [
+			{% if perms.cdspec.can_upload %}
+			{
+				text : "Upload",
+				action: function(){ window.location.href = "/cdspec/create"; }
+			},
+			{% endif %}
+			{
+				text : "Multi-Graph",
+				action: function(){
+				   var slug = "/"
+				   selected.forEach(pk => slug+= pk + "/");
+				   window.location.href = "/cdspec/multi" + slug;
+				}
+			},
+			]
+		});
+
+		// Keep the selected run IDs in sync with checkbox changes.
+		$('#table-view tbody').on('change', 'input.multigraph-select', function() {
+			var id = String(this.value);
+			var index = $.inArray(id, selected);
+
+			if (this.checked && index === -1) {
+				selected.push(id);
+			} else if (!this.checked && index !== -1) {
+				selected.splice( index, 1 );
+			}
+		});
+
+		// Support both Enter and Space for keyboard users.
+		$('#table-view tbody').on('keydown', 'input.multigraph-select', function(event) {
+			if (event.key !== 'Enter' && event.key !== ' ') {
+				return;
+			}
+
+			event.preventDefault();
+			if (event.repeat) {
+				return;
+			}
+
+			this.checked = !this.checked;
+			$(this).trigger('change');
+		});
+
+	});
+	</script>
+
+{% endblock extra_js %}

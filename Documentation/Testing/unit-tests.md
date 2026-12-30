@@ -23,7 +23,18 @@ It runs every unit test, prints one row for each app, and saves the same table i
 
 ## Coverage
 
-[Paste the coverage table here once `coverage.py` is in place. Coverage is reported, not targeted: use it to find code nobody has tested, and never write a test only to raise the figure.]
+`bash Tests/run-unit-tests.sh` prints this table under its summary, from `coverage.py`: how much of each app's code the unit tests ran. "Statements" are the lines that do something; "branches" are the places where the code can go one way or another. Migrations and the tests themselves are left out. This is the table from the run that this first draft was written from; paste a new one in whenever you bring this document up to date.
+
+| App | Statements | Run by the tests | Branches | Run by the tests |
+|---|---|---|---|---|
+| cd_spec_viewer_web | 90 | 93% | 4 | 50% |
+| cdspec | 239 | 39% | 74 | 0% |
+| users | 116 | 76% | 10 | 0% |
+| **All** | **445** | **60%** | **88** | **2%** |
+
+BEWARE: none of the unit test files loads at present, so no unit test ran in that run. The statements counted as run are the ones Python runs merely by loading the code (each `import`, `class` and `def` line), which is why almost no branch is counted. The figures will mean something once the tests load.
+
+Coverage is reported, not targeted: use it to find code nobody has tested, and never write a test only to raise the figure.
 
 ## What is not covered, and why
 

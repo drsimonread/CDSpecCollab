@@ -127,14 +127,27 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # The database that django uses for the storage of all on site information
 # Specified database configuration and how the website should connect to it
+# MariaDB, in development as on the finished site (and as in Chesapeake Community Connect), so that
+# the two cannot differ. "bash setup.sh" makes the database and writes the MARIADB_ lines in .env.
+required_db_vars = ("MARIADB_HOST", "MARIADB_NAME", "MARIADB_USER", "MARIADB_PASSWORD")
+missing_db_vars = [name for name in required_db_vars if not os.getenv(name, "").strip()]
+if missing_db_vars:
+    raise ImproperlyConfigured("Missing or empty MariaDB settings: " + ", ".join(missing_db_vars)
+                               + '. Run "bash setup.sh", which sets the database up and writes them in .env.')
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': os.getenv("POSTGRES_DB", "postgres"),
-        'USER': os.getenv("POSTGRES_USER", "postgres"),
-        'PASSWORD': os.getenv("POSTGRES_PASSWORD", ""), # from .env, never written here
-        'HOST': os.getenv("POSTGRES_HOST", "127.0.0.1"), # Means database is on same machine as the site
-        'PORT': os.getenv("POSTGRES_PORT", "5432"),
+    "default": {
+        "ENGINE": "django.db.backends.mysql",
+        "HOST": os.environ["MARIADB_HOST"],
+        "PORT": int(os.getenv("MARIADB_PORT", "3306")),
+        "NAME": os.environ["MARIADB_NAME"],
+        "USER": os.environ["MARIADB_USER"],
+        "PASSWORD": os.environ["MARIADB_PASSWORD"],  # from .env, never written here
+        "OPTIONS": {
+            "charset": "utf8mb4",
+            "connect_timeout": 5,
+            "init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
+        },
     }
 }
 
@@ -275,9 +288,10 @@ LOGGING = {
 # ------------------------------------------------------------------------------
 ACCOUNT_ALLOW_REGISTRATION = True
 # https://django-allauth.readthedocs.io/en/latest/configuration.html
-ACCOUNT_AUTHENTICATION_METHOD = "username"
-# https://django-allauth.readthedocs.io/en/latest/configuration.html
-ACCOUNT_EMAIL_REQUIRED = True
+# a member signs in with a username or an email address, and a password: the same in Chesapeake Community Connect
+ACCOUNT_LOGIN_METHODS = {"username", "email"}
+# what the sign-up form asks for; a star marks what must be given
+ACCOUNT_SIGNUP_FIELDS = ["email*", "username*", "password1*", "password2*"]
 # https://django-allauth.readthedocs.io/en/latest/configuration.html
 ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 # https://django-allauth.readthedocs.io/en/latest/configuration.html
@@ -286,8 +300,6 @@ ACCOUNT_ADAPTER = "users.adapters.AccountAdapter"
 SOCIALACCOUNT_ADAPTER = "users.adapters.SocialAccountAdapter"
 
 SOCIALACCOUNT_AUTO_SIGNUP = True  # Automatically create a social account if an email matches
-ACCOUNT_AUTHENTICATION_METHOD = "email"  # Makes account authentication use email, confirmation email
-ACCOUNT_USERNAME_REQUIRED = True # When you sign up for an account, it requires you to make a username
 
 # https://docs.djangoproject.com/en/dev/ref/settings/#login-url
 # Where when logging in the user is directed to

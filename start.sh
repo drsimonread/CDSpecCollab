@@ -1,57 +1,63 @@
 #!/usr/bin/env bash
-set -e
+# Start this project's development server, using what setup.sh set up.
+#
+#   bash start.sh
+#
+# Press Ctrl+C to stop it. This file is the same in both team repositories
+# (CDSpecCollab and ChesapeakeCommunityConnect); everything that differs
+# between the two projects is in project.conf, beside it.
+set -euo pipefail
 
-# Go to the repository root
-cd "$(dirname "$0")"
+ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=project.conf
+source "$ROOT_DIR/project.conf"
+SITE_DIR="$ROOT_DIR/$SITE_FOLDER"
+VENV_PYTHON="$SITE_DIR/.venv/bin/python"
 
-echo "Setting up CDSpecCollab..."
+case "${1:-}" in
+    -h|--help)
+        printf 'Usage: bash start.sh\n'
+        printf 'Starts MariaDB if it is not running, then %s on port %s. Press Ctrl+C to stop.\n' "$PROJECT_NAME" "$PORT"
+        exit 0 ;;
+    --mariadb) ;;  # accepted for older notes: MariaDB is now always used
+    "") ;;
+    *) printf 'Unknown option: %s\n' "$1" >&2; exit 2 ;;
+esac
 
-# Check Python version via pyenv
-if ! command -v pyenv >/dev/null 2>&1; then
-    echo "Error: pyenv is not installed."
+if [[ ! -x "$VENV_PYTHON" ]]; then
+    printf 'The virtual environment is missing. Run bash setup.sh first.\n' >&2
+    exit 1
+fi
+if ! "$VENV_PYTHON" --version | grep -q "Python $PYTHON_VERSION\."; then
+    printf 'The project now uses Python %s. Run bash setup.sh to bring your VM up to date.\n' "$PYTHON_VERSION" >&2
+    exit 1
+fi
+if [[ ! -e "$SITE_DIR/.env" ]]; then
+    printf 'Your %s file is missing. Run bash setup.sh first.\n' "$SITE_FOLDER/.env" >&2
     exit 1
 fi
 
-export PYENV_VERSION=3.10.22
+cd -- "$SITE_DIR"
 
-if [[ "$(python --version)" != "Python 3.10.22" ]]; then
-    echo "Error: Python 3.10.22 is required."
-    exit 1
+# ask Django where its database is; a MariaDB server on this machine must be running first
+DATABASE_IN_USE="$("$VENV_PYTHON" manage.py shell -c 'from django.conf import settings
+database = settings.DATABASES["default"]
+print(database["ENGINE"].rsplit(".", 1)[-1], database.get("HOST") or "")' | tail -n 1)"
+if [[ "$DATABASE_IN_USE" == mysql\ 127.0.0.1 || "$DATABASE_IN_USE" == mysql\ localhost ]]; then
+    if (( EUID == 0 )); then
+        SUDO=()
+    else
+        SUDO=(sudo)
+    fi
+    if ! "${SUDO[@]}" mariadb-admin ping --silent >/dev/null 2>&1; then
+        printf 'Starting MariaDB...\n'
+        "${SUDO[@]}" service mariadb start
+        sleep 3
+    fi
 fi
 
-# Create virtual environment if it does not exist
-if [[ ! -d ".venv" ]]; then
-    python -m venv .venv
-fi
+printf 'Applying the database migrations.\n'
+"$VENV_PYTHON" manage.py migrate --noinput
 
-# Check the virtual environment Python version
-if [[ "$(.venv/bin/python --version)" != "Python 3.10.22" ]]; then
-    echo "Error: The virtual environment must use Python 3.10.22."
-    echo "Please remove .venv and run $0 again."
-    exit 1
-fi
-
-# Activate virtual environment
-source .venv/bin/activate
-
-# Upgrade pip and install application dependencies
-python -m pip install --upgrade pip
-python -m pip install -r cd_spec_viewer_web/requirements.txt
-
-# Verify Django is installed before starting
-if ! python -m django --version >/dev/null 2>&1; then
-    echo "Error: Django failed to install properly."
-    exit 1
-fi
-
-echo "CDSpecCollab setup complete."
-echo "----------------------------------------"
-
-# Move to the Django application directory
-cd cd_spec_viewer_web
-
-echo "Starting CDSpecCollab..."
-echo "Open http://127.0.0.1:8000 in your browser."
-echo "Press Ctrl+C to stop the server."
-
-python manage.py runserver 0.0.0.0:8000
+printf 'Starting %s on port %s. Press Ctrl+C to stop.\n' "$PROJECT_NAME" "$PORT"
+exec "$VENV_PYTHON" manage.py runserver "$PORT"

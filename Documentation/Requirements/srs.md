@@ -65,7 +65,7 @@ The application continues a system first built by the capstone classes of Fall 2
 ### 2.3 Operating environment
 
 - This version has not been released. Hosting is to be agreed with OIT; the meeting of Sept. 22, 2022 described two servers: a web server (nginx in front of Django) and a PostgreSQL database server.
-- Developers run the application on their own Google Cloud virtual machines, with Python, Django and PostgreSQL (the student guides in this folder).
+- Developers run the application on their own Google Cloud virtual machines, with Python, Django and MariaDB (the onboarding guides in `Documentation/Onboarding`).
 - Users need a computer or tablet with a current web browser (REQ-028) and an internet connection. The earlier SRS's hardware list (2 GB of memory, a 2 GHz processor, a 360p display) describes any such device and is not kept as requirements.
 - [Open question: the earlier SRS says "the system shall run on Windows 11, Version 22H2". The servers run Linux and users need only a browser; if this meant the lab computer beside the instrument, say so here.]
 
@@ -73,7 +73,7 @@ The application continues a system first built by the capstone classes of Fall 2
 
 - Every page must meet WCAG 2.1 AA.
 - Hosting is OIT's to decide: it controls the servers, the site's certificate and what may be released.
-- The application is written in Python with Django, with a PostgreSQL database.
+- The application is written in Python with Django. It keeps its data in a MariaDB database, the same database server as Chesapeake Community Connect, in development as on the finished site.
 - Keys and passwords are never kept in the repository (student guide 09a).
 
 ### 2.5 Assumptions and dependencies

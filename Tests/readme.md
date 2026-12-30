@@ -28,7 +28,7 @@ To run less than everything, add `-k` and part of a name:
 
 Notice that the tests never touch the site's real data: Django makes a separate, empty database for them and removes it afterwards.
 
-Before the first run, the site needs its `.env` file (see `Documentation/Onboarding/11-set-up-your-env-file.md`), and PostgreSQL must be running, because the tests make their own database beside the real one (it is called `test_` followed by the real database's name). The database user in your `.env` file must be allowed to create a database; the `postgres` user is.
+Before the first run, the site needs its `.env` file and its database, both of which `bash setup.sh` makes (see `Documentation/Onboarding/12-run-the-project-and-its-tests.md`). The tests make a database of their own in MariaDB, use it and throw it away, so MariaDB must be running.
 
 Notice that an account type (Public, Student, Administrator) is a "group" that an administrator sets up by hand in the administration site. The tests build the Student and Administrator groups themselves, with the permissions REQ-008 describes (see `support.py`), so they check the site's rules, not the groups in any one database. If a database's groups are set up differently, these tests will not notice.
 

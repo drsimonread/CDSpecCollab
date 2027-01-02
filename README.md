@@ -16,7 +16,7 @@ The Circular Dichroism Spectrometer (CD Spec) project is a database that allows 
 
 There is [training documentation](Documentation/Onboarding/00-start-here.md) available for developers.
 
-The [software development flow](Documentation/Onboarding/reference-software-development-flow.md) explains how the team works as a whole: issues, branches, merging, testing, releases and who does what.
+The [software development flow](Documentation/software-development-flow.md) explains how the team works as a whole: issues, branches, merging, testing, releases and who does what.
 
 The [AI use statement](Documentation/Onboarding/reference-ai-use-statement.md) is the form you copy, fill in and hand in with any work for which the syllabus says AI is allowed and must be disclosed.
 
